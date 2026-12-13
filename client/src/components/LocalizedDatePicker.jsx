@@ -220,13 +220,13 @@ const LocalizedDatePicker = ({
                 aria-label = 'Choose date'
                 aria-haspopup = 'dialog'
                 aria-expanded = { isOpen }
-                className = 'flex h-12 w-full min-w-0 items-center justify-between gap-3 rounded-lg border border-[#B8C2CC] bg-white px-3 text-left text-sm text-[#55443B] outline-none transition-colors hover:border-[#8795A3] focus:border-[#8795A3] focus:ring-2 focus:ring-[#B8C2CC]/30 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-60'
+                className = 'flex h-12 w-full min-w-0 items-center justify-between gap-3 rounded-lg border border-[#CBD5E1] bg-white px-3 text-left text-sm text-[#0F172A] outline-none transition-colors hover:border-[#0F766E] focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-60'
             >
                 <span className = { selectedDate ? 'whitespace-nowrap' : 'whitespace-nowrap text-gray-400' }>
                     { selectedDate ? formatDisplayDate(selectedDate) : placeholder }
                 </span>
 
-                <CalendarDays size = { 18 } className = 'shrink-0 text-[#55443B]' />
+                <CalendarDays size = { 18 } className = 'shrink-0 text-[#0F766E]' />
             </button>
 
             {/* Calendar Popup */}
@@ -235,7 +235,7 @@ const LocalizedDatePicker = ({
                     role = 'dialog'
                     aria-label = 'Choose date'
                     data-no-translate = 'true'
-                    className = 'absolute left-0 top-full z-[60] mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-[#B8C2CC] bg-white p-4 shadow-xl'
+                    className = 'absolute left-0 top-full z-[60] mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-[#CBD5E1] bg-white p-4 shadow-xl'
                 >
                     {/* Calendar Header */}
                     <div className = 'mb-4 flex items-center justify-between gap-2'>
@@ -243,12 +243,12 @@ const LocalizedDatePicker = ({
                             type = 'button'
                             onClick = { () => changeMonth(-1) }
                             aria-label = 'Previous month'
-                            className = 'flex h-9 w-9 items-center justify-center rounded-lg text-[#55443B] transition hover:bg-[#F5EEE7]'
+                            className = 'flex h-9 w-9 items-center justify-center rounded-lg text-[#0F172A] transition hover:bg-[#E8F0EE]'
                         >
                             <ChevronLeft size = { 20 } />
                         </button>
 
-                        <p className = 'text-sm font-semibold capitalize text-[#55443B]'>
+                        <p className = 'text-sm font-semibold capitalize text-[#0F172A]'>
                             { monthTitle }
                         </p>
 
@@ -256,7 +256,7 @@ const LocalizedDatePicker = ({
                             type = 'button'
                             onClick = { () => changeMonth(1) }
                             aria-label = 'Next month'
-                            className = 'flex h-9 w-9 items-center justify-center rounded-lg text-[#55443B] transition hover:bg-[#F5EEE7]'
+                            className = 'flex h-9 w-9 items-center justify-center rounded-lg text-[#0F172A] transition hover:bg-[#E8F0EE]'
                         >
                             <ChevronRight size = { 20 } />
                         </button>
@@ -267,7 +267,7 @@ const LocalizedDatePicker = ({
                         { weekdayLabels.map((day, index) => (
                             <div
                                 key = { index }
-                                className = 'flex h-8 items-center justify-center text-xs font-medium text-[#918077]'
+                                className = 'flex h-8 items-center justify-center text-xs font-medium text-[#64748B]'
                             >
                                 { day }
                             </div>
@@ -299,10 +299,10 @@ const LocalizedDatePicker = ({
                                     }).format(date) }
                                     aria-pressed = { isSelected }
                                     className = {`relative flex h-9 items-center justify-center rounded-lg text-sm transition
-                                        ${ isSelected ? 'bg-[#A96F58] font-semibold text-white hover:bg-[#8F5946]' : ''}
+                                        ${ isSelected ? 'bg-[#0F766E] font-semibold text-white hover:bg-[#115E59]' : ''}
                                         ${ !isSelected && isBooked ? 'bg-[#FDE8E7] text-[#BD3F3C] line-through' : ''}
-                                        ${ !isSelected && !isBooked && isToday ? 'border border-[#A96F58] font-semibold text-[#A96F58]' : ''}
-                                        ${ !isSelected && !isBooked && !isToday ? 'text-[#55443B] hover:bg-[#F5EEE7]' : ''}
+                                        ${ !isSelected && !isBooked && isToday ? 'border border-[#0F766E] font-semibold text-[#0F766E]' : ''}
+                                        ${ !isSelected && !isBooked && !isToday ? 'text-[#0F172A] hover:bg-[#E8F0EE]' : ''}
                                         ${ isDisabled ? 'cursor-not-allowed opacity-25 hover:bg-transparent' : 'cursor-pointer'}`}
                                 >
                                     { numberFormatter.format(date.getDate()) }
@@ -312,14 +312,14 @@ const LocalizedDatePicker = ({
                     </div>
 
                     { bookedRanges.length > 0 && (
-                        <div className = 'mt-3 flex items-center gap-2 text-[11px] text-[#8C7A70]'>
+                        <div className = 'mt-3 flex items-center gap-2 text-[11px] text-[#64748B]'>
                             <span className = 'inline-block h-2.5 w-2.5 rounded-sm bg-[#FDE8E7] ring-1 ring-[#BD3F3C]/40' />
                             <span>Highlighted dates are currently reserved</span>
                         </div>
                     )}
 
                     {/* Today Button */}
-                    <div className = 'mt-3 flex justify-end border-t border-[#EEE5DE] pt-3'>
+                    <div className = 'mt-3 flex justify-end border-t border-[#D4E2DF] pt-3'>
                         <button
                             type = 'button'
                             onClick = { () => {
@@ -332,7 +332,7 @@ const LocalizedDatePicker = ({
                                 }
                             }}
                             disabled = { Boolean(minDate && todayValue < minDate) }
-                            className = 'rounded-lg px-3 py-1.5 text-xs font-medium text-[#A96F58] transition hover:bg-[#F5EEE7] disabled:cursor-not-allowed disabled:opacity-40'
+                            className = 'rounded-lg px-3 py-1.5 text-xs font-medium text-[#0F766E] transition hover:bg-[#E8F0EE] disabled:cursor-not-allowed disabled:opacity-40'
                         >
                             { language === 'th' ? 'วันนี้' : language === 'zh' ? '今天' : language === 'ja' ? '今日' : 'Today' }
                         </button>

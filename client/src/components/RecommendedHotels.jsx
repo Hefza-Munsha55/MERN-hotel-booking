@@ -17,7 +17,7 @@ const RecommendedHotels = () => {
     }, [ rooms, searchedCities ])
 
     return recommended.length > 0 && (
-        <div className = 'flex flex-col items-center bg-[#FAF7F2] px-6 py-20 md:px-16 lg:px-24'>
+        <div className = 'flex flex-col items-center bg-[#F3F7F6] px-6 py-20 md:px-16 lg:px-24'>
             <Title title = 'Recommended For You' subTitle = 'Handpicked rooms matching your recent searches' />
 
             <div className = 'mt-10 grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4'>

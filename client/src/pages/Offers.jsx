@@ -47,46 +47,46 @@ const offers = [
 
 const Offers = () => {
     return (
-        <main data-bupatara-visuals = 'v2' className = 'min-h-[70vh] bg-[#FAF7F2] text-[#51443D]'>
+        <main data-bupatara-visuals = 'v2' className = 'min-h-[70vh] bg-[#F3F7F6] text-[#0F172A]'>
 
             {/* ------ Hero Section ------ */}
-            <section className = 'bg-gradient-to-br from-[#F3E7DC] via-[#FFFDFA] to-[#F1E7DE] px-6 pb-16 pt-32 md:px-16 md:pb-20 md:pt-40 lg:px-24 xl:px-32'>
+            <section className = 'bg-gradient-to-br from-[#DCF2EE] via-white to-[#E8F0EE] px-6 pb-16 pt-32 md:px-16 md:pb-20 md:pt-40 lg:px-24 xl:px-32'>
                 <div className = 'mx-auto max-w-6xl'>
                     <div className = 'grid gap-10 md:grid-cols-[1fr_0.75fr] md:items-center'>
                         <div>
-                            <h1 className = 'max-w-3xl font-mali text-4xl leading-tight text-[#51443D] md:text-5xl lg:text-6xl'>
+                            <h1 className = 'max-w-3xl font-mali text-4xl leading-tight text-[#0F172A] md:text-5xl lg:text-6xl'>
                                 A little inspiration for your next stay.
                             </h1>
 
-                            <p className = 'mt-6 max-w-2xl text-base leading-8 text-[#817168] md:text-lg'>
+                            <p className = 'mt-6 max-w-2xl text-base leading-8 text-[#475569] md:text-lg'>
                                 Explore ideas for making the most of Chiang Mai’s Old City. Choose a travel mood, browse the rooms, and shape a stay around the places you want to discover.
                             </p>
 
                             <div className = 'mt-8 flex items-center gap-3'>
-                                <span className = 'h-px w-10 bg-[#C47755]' />
-                                <p className = 'text-xs font-medium tracking-[0.16em] text-[#A18473]'>
+                                <span className = 'h-px w-10 bg-[#0F766E]' />
+                                <p className = 'text-xs font-medium tracking-[0.16em] text-[#0F766E]'>
                                     FIND YOUR OWN WAY TO EXPLORE
                                 </p>
                             </div>
                         </div>
 
                         <div className = 'space-y-4'>
-                            <div className = 'group relative h-56 overflow-hidden rounded-[26px] border border-[#B8C2CC] shadow-xl shadow-[#725747]/15 transition-colors hover:border-[#8795A3] md:h-64'>
+                            <div className = 'group relative h-56 overflow-hidden rounded-[26px] border border-[#CBD5E1] shadow-xl shadow-[#0F766E]/15 transition-colors hover:border-[#0F766E] md:h-64'>
                                 <img src = 'https://images.unsplash.com/photo-1765833733487-0d72eeaaf8a6?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1400' alt = 'Historic temple spires in Chiang Mai' loading = 'lazy' className = 'h-full w-full object-cover transition duration-700 group-hover:scale-105' />
 
-                                <div className = 'absolute inset-0 bg-gradient-to-t from-[#2E211B]/75 via-transparent to-transparent' />
+                                <div className = 'absolute inset-0 bg-gradient-to-t from-[#0B1F22]/75 via-transparent to-transparent' />
 
                                 <p className = 'absolute bottom-5 left-5 font-mali text-xl text-white md:text-2xl'>
                                     A little inspiration, close to the Old City
                                 </p>
                             </div>
 
-                            <div className = 'rounded-2xl border border-[#E8DDD3] bg-[#FFFDFA] p-5 shadow-sm md:p-6'>
-                                <p className = 'font-mali text-base font-semibold text-[#51443D]'>
+                            <div className = 'rounded-2xl border border-[#D4E2DF] bg-white p-5 shadow-sm md:p-6'>
+                                <p className = 'font-mali text-base font-semibold text-[#0F172A]'>
                                     A little room to explore
                                 </p>
 
-                                <p className = 'mt-2 text-sm leading-6 text-[#918077]'>
+                                <p className = 'mt-2 text-sm leading-6 text-[#475569]'>
                                     From peaceful mornings to lively market streets, make room in your itinerary for the experiences that make Chiang Mai yours.
                                 </p>
                             </div>
@@ -100,30 +100,30 @@ const Offers = () => {
                 <div className = 'mx-auto max-w-6xl'>
                     <div className = 'mb-9 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
                         <div>
-                            <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#D8B9A5] bg-[#EAD8CA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#A65F46] shadow-sm'>
+                            <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#99D5CB] bg-[#DCF2EE] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E] shadow-sm'>
                                 <Sunrise size = {15} />
                                 Choose your mood
                             </div>
 
-                            <h2 className = 'mt-3 font-mali text-3xl text-[#51443D] md:text-4xl'>
+                            <h2 className = 'mt-3 font-mali text-3xl text-[#0F172A] md:text-4xl'>
                                 Stay ideas, made for exploring.
                             </h2>
                         </div>
 
-                        <Link to = '/rooms' className = 'inline-flex items-center gap-2 text-sm font-semibold text-[#A65F46] transition hover:gap-3 hover:text-[#78432F]'>
+                        <Link to = '/rooms' className = 'inline-flex items-center gap-2 text-sm font-semibold text-[#0F766E] transition hover:gap-3 hover:text-[#115E59]'>
                             View available rooms <span>→</span>
                         </Link>
                     </div>
 
                     <div className = 'grid gap-6 md:grid-cols-2'>
                         { offers.map((offer) => (
-                            <article key = { offer.number } className = 'group flex flex-col overflow-hidden rounded-[24px] border border-[#E8DDD3] bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#725747]/10'>
+                            <article key = { offer.number } className = 'group flex flex-col overflow-hidden rounded-[24px] border border-[#D4E2DF] bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#0F766E]/10'>
                                 <div className = 'relative h-56 overflow-hidden md:h-64'>
                                     <img src = { offer.image } alt = { offer.imageAlt } loading = 'lazy' className = 'h-full w-full object-cover transition duration-700 group-hover:scale-105' />
 
-                                    <div className = 'absolute inset-0 bg-gradient-to-t from-[#2E211B]/45 via-transparent to-transparent' />
+                                    <div className = 'absolute inset-0 bg-gradient-to-t from-[#0B1F22]/45 via-transparent to-transparent' />
 
-                                    <span className = 'absolute left-5 top-5 rounded-full border border-white/60 bg-[#FFFDFA]/90 px-4 py-1.5 text-[11px] font-semibold tracking-[0.15em] text-[#A65F46] shadow-sm backdrop-blur'>
+                                    <span className = 'absolute left-5 top-5 rounded-full border border-white/60 bg-white/90 px-4 py-1.5 text-[11px] font-semibold tracking-[0.15em] text-[#0F766E] shadow-sm backdrop-blur'>
                                         { offer.category }
                                     </span>
 
@@ -133,22 +133,22 @@ const Offers = () => {
                                 </div>
 
                                 <div className = 'flex flex-1 flex-col p-6 md:p-8'>
-                                    <h3 className = 'font-mali text-2xl text-[#51443D] md:text-3xl'>
+                                    <h3 className = 'font-mali text-2xl text-[#0F172A] md:text-3xl'>
                                         { offer.title }
                                     </h3>
 
-                                    <p className = 'mt-2 text-sm font-medium text-[#B47757]'>
+                                    <p className = 'mt-2 text-sm font-medium text-[#0F766E]'>
                                         { offer.subtitle }
                                     </p>
 
-                                    <p className = 'mt-4 text-sm leading-7 text-[#918077]'>
+                                    <p className = 'mt-4 text-sm leading-7 text-[#475569]'>
                                         { offer.description }
                                     </p>
 
-                                    <ul className = 'mt-5 space-y-3 border-t border-[#F0E5DC] pt-5'>
+                                    <ul className = 'mt-5 space-y-3 border-t border-[#E2ECE9] pt-5'>
                                         { offer.details.map((detail) => (
-                                            <li key = { detail } className = 'flex gap-3 text-sm leading-6 text-[#75665D]'>
-                                                <span className = 'mt-2 h-2 w-2 shrink-0 rounded-full bg-[#C47755] ring-4 ring-[#F8EEE7]' />
+                                            <li key = { detail } className = 'flex gap-3 text-sm leading-6 text-[#475569]'>
+                                                <span className = 'mt-2 h-2 w-2 shrink-0 rounded-full bg-[#0F766E] ring-4 ring-[#DCF2EE]' />
                                                 { detail }
                                             </li>
                                         )) }
@@ -161,23 +161,23 @@ const Offers = () => {
             </section>
 
             {/* ------ Booking CTA ------ */}
-            <section className = 'bg-[#F2E9E1] px-6 py-14 md:px-16 md:py-20 lg:px-24 xl:px-32'>
-                <div className = 'mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-[28px] border border-[#E8DDD3] bg-[#FFFDFA] shadow-sm md:grid-cols-2'>
+            <section className = 'bg-[#E8F0EE] px-6 py-14 md:px-16 md:py-20 lg:px-24 xl:px-32'>
+                <div className = 'mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-[28px] border border-[#D4E2DF] bg-white shadow-sm md:grid-cols-2'>
                     <div className = 'p-7 md:p-10 lg:p-12'>
-                        <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#D8B9A5] bg-[#EAD8CA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#A65F46] shadow-sm'>
+                        <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#99D5CB] bg-[#DCF2EE] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E] shadow-sm'>
                             <ShieldCheck size = {15} />
                             Plan with confidence
                         </div>
 
-                        <h2 className = 'mt-3 font-mali text-3xl text-[#51443D] md:text-4xl'>
+                        <h2 className = 'mt-3 font-mali text-3xl text-[#0F172A] md:text-4xl'>
                             Your dates make the difference.
                         </h2>
 
-                        <p className = 'mt-4 leading-7 text-[#817168]'>
+                        <p className = 'mt-4 leading-7 text-[#475569]'>
                             Choose your check-in and check-out dates, compare the rooms currently listed, and review your booking details before you confirm.
                         </p>
 
-                        <Link to = '/rooms' className = 'mt-7 inline-flex rounded-full bg-[#B96F4D] px-7 py-3 text-sm font-medium text-white shadow-md shadow-[#B96F4D]/15 transition hover:-translate-y-0.5 hover:bg-[#9F5B40]'>
+                        <Link to = '/rooms' className = 'mt-7 inline-flex rounded-full bg-[#0F766E] px-7 py-3 text-sm font-medium text-white shadow-md shadow-[#0F766E]/15 transition hover:-translate-y-0.5 hover:bg-[#115E59]'>
                             Check Rooms
                         </Link>
                     </div>

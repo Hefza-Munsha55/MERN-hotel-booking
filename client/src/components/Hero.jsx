@@ -67,42 +67,42 @@ const Hero = () => {
 
     return (
         <div className = 'relative flex min-h-screen flex-col items-start justify-center bg-[url("/src/assets/backgroundImage.png")] bg-cover bg-center bg-no-repeat px-6 py-28 font-mali text-black md:px-16 lg:px-24 xl:px-32'>
-            <div className = 'pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF7F2]/80 via-[#FAF7F2]/45 to-transparent' />
+            <div className = 'pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F3F7F6]/88 via-[#F3F7F6]/55 to-transparent' />
 
             <div className = 'relative z-10 w-full max-w-6xl'>
-                <div className = 'mt-8 inline-flex items-center gap-2 rounded-full border border-[#D8B9A5] bg-[#EAD8CA]/95 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-[#A65F46] shadow-sm backdrop-blur'>
+                <div className = 'mt-8 inline-flex items-center gap-2 rounded-full border border-[#99D5CB] bg-[#DCF2EE]/95 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-[#0F766E] shadow-sm backdrop-blur'>
                     <Building2 size = { 15 } />
                     A WARM WELCOME IN THE OLD CITY
                 </div>
 
-                <h1 className = 'mt-4 max-w-2xl font-mali text-3xl leading-tight font-semibold text-[#3C2E27] md:text-5xl lg:text-[56px]'>
+                <h1 className = 'mt-4 max-w-2xl font-mali text-3xl leading-tight font-semibold text-[#0F172A] md:text-5xl lg:text-[56px]'>
                     Discover Your Perfect Chiang Mai Stay
                 </h1>
 
-                <p className = 'mt-3 max-w-xl font-mali text-sm leading-7 text-[#55443B] md:text-base'>
+                <p className = 'mt-3 max-w-xl font-mali text-sm leading-7 text-[#334155] md:text-base'>
                     Bupatara Chiangmai places you steps away from historic temples, artisanal cafés, and Sunday Walking Street — reserve boutique rooms with instant confirmation.
                 </p>
 
-                <div className = 'mt-4 flex flex-wrap gap-3 text-xs font-medium text-[#55443B]'>
-                    <span className = 'inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 shadow-xs backdrop-blur'>
-                        <ShieldCheck size = { 14 } className = 'text-[#27834A]' /> Instant Booking
+                <div className = 'mt-4 flex flex-wrap gap-3 text-xs font-medium text-[#0F172A]'>
+                    <span className = 'inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 shadow-xs backdrop-blur'>
+                        <ShieldCheck size = { 14 } className = 'text-[#15803D]' /> Instant Booking · No Login Needed
                     </span>
-                    <span className = 'inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 shadow-xs backdrop-blur'>
-                        <Sparkles size = { 14 } className = 'text-[#A96F58]' /> Pay At Hotel Available
+                    <span className = 'inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 shadow-xs backdrop-blur'>
+                        <Sparkles size = { 14 } className = 'text-[#0F766E]' /> Pay At Hotel Available
                     </span>
-                    <span className = 'inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 shadow-xs backdrop-blur'>
-                        <MapPin size = { 14 } className = 'text-[#A96F58]' /> Phra Sing, Old City
+                    <span className = 'inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 shadow-xs backdrop-blur'>
+                        <MapPin size = { 14 } className = 'text-[#0F766E]' /> Phra Sing, Old City
                     </span>
                 </div>
 
                 <form
                     onSubmit = { onSearch }
-                    className = 'mt-8 grid w-full grid-cols-1 items-end gap-4 rounded-2xl border border-[#B8C2CC] bg-white/95 p-5 shadow-xl shadow-[#55443B]/10 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_1.1fr_0.6fr_0.6fr_0.9fr]'
+                    className = 'mt-8 grid w-full grid-cols-1 items-end gap-4 rounded-2xl border border-[#CBD5E1] bg-white/95 p-5 shadow-xl shadow-[#0F766E]/10 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_1.1fr_0.6fr_0.6fr_0.9fr]'
                 >
                     {/* Destination */}
                     <div>
-                        <label htmlFor = 'destinationInput' className = 'mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#55443B]'>
-                            <MapPin size = { 14 } className = 'text-[#A96F58]' /> Destination
+                        <label htmlFor = 'destinationInput' className = 'mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]'>
+                            <MapPin size = { 14 } className = 'text-[#0F766E]' /> Destination
                         </label>
                         <input
                             value = { destination }
@@ -110,13 +110,13 @@ const Hero = () => {
                             id = 'destinationInput'
                             type = 'text'
                             placeholder = 'Chiang Mai or Bupatara'
-                            className = 'h-12 w-full rounded-lg border border-[#B8C2CC] bg-white px-3 text-sm text-[#55443B] outline-none focus:border-[#A96F58]'
+                            className = 'h-12 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0F172A] outline-none focus:border-[#0F766E]'
                         />
                     </div>
 
                     {/* Check In */}
                     <div>
-                        <label htmlFor = 'heroCheckIn' className = 'mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#55443B]'>
+                        <label htmlFor = 'heroCheckIn' className = 'mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]'>
                             <img src = { assets.calenderIcon } alt = '' className = 'h-3.5' /> Check In
                         </label>
                         <LocalizedDatePicker
@@ -135,7 +135,7 @@ const Hero = () => {
 
                     {/* Check Out */}
                     <div>
-                        <label htmlFor = 'heroCheckOut' className = 'mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#55443B]'>
+                        <label htmlFor = 'heroCheckOut' className = 'mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]'>
                             <img src = { assets.calenderIcon } alt = '' className = 'h-3.5' /> Check Out
                         </label>
                         <LocalizedDatePicker
@@ -150,7 +150,7 @@ const Hero = () => {
 
                     {/* Adults */}
                     <div>
-                        <label htmlFor = 'heroAdults' className = 'mb-1.5 block text-xs font-semibold text-[#55443B]'>
+                        <label htmlFor = 'heroAdults' className = 'mb-1.5 block text-xs font-semibold text-[#0F172A]'>
                             Adults
                         </label>
                         <input
@@ -160,13 +160,13 @@ const Hero = () => {
                             type = 'number'
                             value = { adults }
                             onChange = { (e) => setAdults(Math.max(1, Number(e.target.value) || 1)) }
-                            className = 'h-12 w-full rounded-lg border border-[#B8C2CC] bg-white px-3 text-sm text-[#55443B] outline-none focus:border-[#A96F58]'
+                            className = 'h-12 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0F172A] outline-none focus:border-[#0F766E]'
                         />
                     </div>
 
                     {/* Children */}
                     <div>
-                        <label htmlFor = 'heroChildren' className = 'mb-1.5 block text-xs font-semibold text-[#55443B]'>
+                        <label htmlFor = 'heroChildren' className = 'mb-1.5 block text-xs font-semibold text-[#0F172A]'>
                             Children
                         </label>
                         <input
@@ -176,13 +176,13 @@ const Hero = () => {
                             type = 'number'
                             value = { children }
                             onChange = { (e) => setChildren(Math.max(0, Number(e.target.value) || 0)) }
-                            className = 'h-12 w-full rounded-lg border border-[#B8C2CC] bg-white px-3 text-sm text-[#55443B] outline-none focus:border-[#A96F58]'
+                            className = 'h-12 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0F172A] outline-none focus:border-[#0F766E]'
                         />
                     </div>
 
                     <button
                         type = 'submit'
-                        className = 'flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#A96F58] px-4 text-sm font-semibold text-white shadow-md transition hover:bg-[#8F5946] active:scale-[0.99]'
+                        className = 'flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-4 text-sm font-semibold text-white shadow-md transition hover:bg-[#115E59] active:scale-[0.99]'
                     >
                         <img src = { assets.searchIcon } alt = 'searchIcon' className = 'h-5 brightness-0 invert' />
                         <span>Search Rooms</span>

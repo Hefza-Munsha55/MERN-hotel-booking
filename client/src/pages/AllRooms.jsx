@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import {
     Wifi, Coffee, Bell, Mountain, Waves, TreePine, Camera, Sofa,
     Car, Cigarette, Accessibility, AirVent, Tv, Bath, Wind,
-    ChevronDown, ChevronUp, Search, Heart, Users, Maximize2, CheckCircle2, AlertCircle
+    ChevronDown, ChevronUp, Search, Heart, Users, Maximize2, CheckCircle2, AlertCircle, CalendarCheck2
 } from 'lucide-react'
 import { assets } from '../assets/assets'
 import { useSearchParams } from 'react-router-dom'
@@ -61,25 +61,25 @@ const sortOptions = [
 ]
 
 const CheckBox = ({ label, selected = false, onChange = () => {} }) => (
-    <label className = 'mt-2 flex cursor-pointer items-center gap-3 text-sm text-[#8C7A70]'>
+    <label className = 'mt-2 flex cursor-pointer items-center gap-3 text-sm text-[#475569]'>
         <input
             type = 'checkbox'
             checked = { selected }
             onChange = { (e) => onChange(e.target.checked) }
-            className = 'accent-[#A96F58]'
+            className = 'accent-[#0F766E]'
         />
         <span className = 'font-mali select-none'>{ label }</span>
     </label>
 )
 
 const RadioButton = ({ label, selected = false, onChange = () => {} }) => (
-    <label className = 'mt-2 flex cursor-pointer items-center gap-3 text-sm text-[#8C7A70]'>
+    <label className = 'mt-2 flex cursor-pointer items-center gap-3 text-sm text-[#475569]'>
         <input
             type = 'radio'
             name = 'sortOption'
             checked = { selected }
             onChange = { () => onChange(label) }
-            className = 'accent-[#A96F58]'
+            className = 'accent-[#0F766E]'
         />
         <span className = 'font-mali select-none'>{ label }</span>
     </label>
@@ -225,18 +225,18 @@ const AllRooms = () => {
     }
 
     return (
-        <div className = 'flex min-h-screen flex-col-reverse items-start justify-between gap-8 bg-[#FAF7F2] px-4 pt-28 pb-20 text-[#55443B] md:px-16 md:pt-35 lg:flex-row lg:px-24 xl:px-32'>
+        <div className = 'flex min-h-screen flex-col-reverse items-start justify-between gap-8 bg-[#F3F7F6] px-4 pt-28 pb-20 text-[#0F172A] md:px-16 md:pt-35 lg:flex-row lg:px-24 xl:px-32'>
             <div className = 'min-w-0 flex-1'>
                 <div className = 'flex flex-col items-start text-left'>
                     <div className = 'flex flex-wrap items-center gap-3'>
-                        <h1 className = 'font-mali text-4xl text-[#55443B] md:text-[40px]'>Hotel Rooms</h1>
-                        <span className = 'rounded-full bg-[#EAD8CA] px-3 py-1 text-xs font-semibold text-[#A65F46]'>
+                        <h1 className = 'font-mali text-4xl text-[#0F172A] md:text-[40px]'>Hotel Rooms</h1>
+                        <span className = 'rounded-full bg-[#DCF2EE] px-3 py-1 text-xs font-semibold text-[#0F766E]'>
                             { filteredRooms.length } { filteredRooms.length === 1 ? 'room' : 'rooms' }
                         </span>
                     </div>
 
-                    <p className = 'mt-2 text-sm text-[#8C7A70]'>
-                        Compare our curated Chiang Mai rooms, check live date availability, and reserve in seconds.
+                    <p className = 'mt-2 text-sm text-[#475569]'>
+                        Compare our curated Chiang Mai rooms, check live date availability, and book instantly — no account required.
                     </p>
 
                     { checkInParam && checkOutParam && (
@@ -251,13 +251,13 @@ const AllRooms = () => {
                 {/* Search Bar */}
                 <div className = 'mt-6 flex flex-wrap items-center gap-3'>
                     <div className = 'relative min-w-[240px] flex-1'>
-                        <Search size = { 16 } className = 'absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C7A70]' />
+                        <Search size = { 16 } className = 'absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]' />
                         <input
                             type = 'text'
                             value = { searchQuery }
                             onChange = { (e) => setSearchQuery(e.target.value) }
                             placeholder = 'Search by room name, amenity (e.g. Pool Access, Mountain View)...'
-                            className = 'w-full rounded-xl border border-[#B8C2CC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#55443B] outline-none focus:border-[#A96F58]'
+                            className = 'w-full rounded-xl border border-[#CBD5E1] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0F172A] outline-none focus:border-[#0F766E]'
                         />
                     </div>
 
@@ -266,8 +266,8 @@ const AllRooms = () => {
                         onClick = { () => setSavedOnly((prev) => !prev) }
                         className = {`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition ${
                             savedOnly
-                                ? 'border-[#A96F58] bg-[#A96F58] text-white'
-                                : 'border-[#B8C2CC] bg-white text-[#55443B] hover:border-[#A96F58]'
+                                ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                                : 'border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#0F766E]'
                         }`}
                     >
                         <Heart size = { 14 } fill = { savedOnly ? 'currentColor' : 'none' } />
@@ -276,13 +276,13 @@ const AllRooms = () => {
                 </div>
 
                 { filteredRooms.length === 0 ? (
-                    <div className = 'mt-10 rounded-3xl border border-[#E7DAD0] bg-[#FFFDFA] p-12 text-center'>
-                        <p className = 'font-mali text-xl text-[#55443B]'>No rooms match your current filters</p>
-                        <p className = 'mt-2 text-sm text-[#8C7A70]'>Try clearing some filters or adjusting your date range.</p>
+                    <div className = 'mt-10 rounded-3xl border border-[#D4E2DF] bg-white p-12 text-center'>
+                        <p className = 'font-mali text-xl text-[#0F172A]'>No rooms match your current filters</p>
+                        <p className = 'mt-2 text-sm text-[#475569]'>Try clearing some filters or adjusting your date range.</p>
                         <button
                             type = 'button'
                             onClick = { clearFilters }
-                            className = 'mt-5 rounded-full bg-[#A96F58] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#8F5946]'
+                            className = 'mt-5 rounded-full bg-[#0F766E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#115E59]'
                         >
                             Reset All Filters
                         </button>
@@ -304,7 +304,7 @@ const AllRooms = () => {
                         return (
                             <div
                                 key = { room._id }
-                                className = 'flex flex-col items-start gap-6 border-b border-[#E7DAD0] py-8 last:border-0 md:flex-row'
+                                className = 'flex flex-col items-start gap-6 border-b border-[#D4E2DF] py-8 last:border-0 md:flex-row'
                             >
                                 <div className = 'relative w-full md:w-1/2'>
                                     <img
@@ -312,13 +312,13 @@ const AllRooms = () => {
                                         src = { room.images?.[0] || assets.regImage }
                                         alt = { room.roomType }
                                         title = 'View Room Details'
-                                        className = 'aspect-[4/3] w-full cursor-pointer rounded-2xl border border-[#B8C2CC] bg-[#F5EEE7] object-cover shadow-md transition hover:opacity-95'
+                                        className = 'aspect-[4/3] w-full cursor-pointer rounded-2xl border border-[#CBD5E1] bg-[#E8F0EE] object-cover shadow-md transition hover:opacity-95'
                                     />
                                     <button
                                         type = 'button'
                                         onClick = { () => toggleFavorite(room._id) }
                                         className = {`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full shadow-md transition ${
-                                            isSaved ? 'bg-[#A96F58] text-white' : 'bg-white/90 text-[#8C7A70] hover:text-[#A96F58]'
+                                            isSaved ? 'bg-[#0F766E] text-white' : 'bg-white/90 text-[#64748B] hover:text-[#0F766E]'
                                         }`}
                                         aria-label = 'Toggle saved room'
                                     >
@@ -328,7 +328,7 @@ const AllRooms = () => {
 
                                 <div className = 'flex flex-1 flex-col gap-2 md:w-1/2'>
                                     <div className = 'flex flex-wrap items-center justify-between gap-2'>
-                                        <p className = 'text-xs font-semibold uppercase tracking-wider text-[#A96F58]'>
+                                        <p className = 'text-xs font-semibold uppercase tracking-wider text-[#0F766E]'>
                                             { room.hotel?.city || 'Chiang Mai' }
                                         </p>
 
@@ -346,27 +346,27 @@ const AllRooms = () => {
 
                                     <p
                                         onClick = { () => { navigate(buildRoomUrl(room._id)); scrollTo(0, 0) } }
-                                        className = 'cursor-pointer font-mali text-2xl font-semibold text-[#55443B] transition hover:text-[#A96F58] md:text-3xl'
+                                        className = 'cursor-pointer font-mali text-2xl font-semibold text-[#0F172A] transition hover:text-[#0F766E] md:text-3xl'
                                     >
                                         { room.roomType }
                                     </p>
 
-                                    <div className = 'flex items-center text-sm text-[#8C7A70]'>
+                                    <div className = 'flex items-center text-sm text-[#64748B]'>
                                         <StarRating rating = { 5 } />
                                         <p className = 'ml-2'>200+ Reviews</p>
                                     </div>
 
-                                    <div className = 'mt-1 flex items-center gap-1.5 text-sm text-[#8C7A70]'>
+                                    <div className = 'mt-1 flex items-center gap-1.5 text-sm text-[#475569]'>
                                         <img src = { assets.locationIcon } alt = 'location-icon' className = 'h-4 w-4' />
                                         <span>{ room.hotel?.address || 'Chiang Mai Old City' }</span>
                                     </div>
 
-                                    <div className = 'mt-1 flex flex-wrap gap-2 text-xs text-[#8C7A70]'>
-                                        <span className = 'inline-flex items-center gap-1 rounded-lg bg-[#FFFDFA] px-2.5 py-1 border border-[#E7DAD0]'>
-                                            <Users size = { 13 } /> Up to { room.maxGuests || 4 } guests
+                                    <div className = 'mt-1 flex flex-wrap gap-2 text-xs text-[#475569]'>
+                                        <span className = 'inline-flex items-center gap-1 rounded-lg border border-[#D4E2DF] bg-white px-2.5 py-1'>
+                                            <Users size = { 13 } className = 'text-[#0F766E]' /> Up to { room.maxGuests || 4 } guests
                                         </span>
-                                        <span className = 'inline-flex items-center gap-1 rounded-lg bg-[#FFFDFA] px-2.5 py-1 border border-[#E7DAD0]'>
-                                            <Maximize2 size = { 13 } /> { room.sizeSqm || 32 } m²
+                                        <span className = 'inline-flex items-center gap-1 rounded-lg border border-[#D4E2DF] bg-white px-2.5 py-1'>
+                                            <Maximize2 size = { 13 } className = 'text-[#0F766E]' /> { room.sizeSqm || 32 } m²
                                         </span>
                                     </div>
 
@@ -379,7 +379,7 @@ const AllRooms = () => {
                                             return (
                                                 <div
                                                     key = { index }
-                                                    className = {`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${ amenity?.color || 'bg-[#F2E9E1] text-[#8C7A70]' }`}
+                                                    className = {`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${ amenity?.color || 'bg-[#E8F0EE] text-[#475569]' }`}
                                                 >
                                                     { Icon && <Icon size = { 14 } strokeWidth = { 2 } /> }
                                                     <p className = 'font-mali text-xs'>{ item }</p>
@@ -391,7 +391,7 @@ const AllRooms = () => {
                                             <button
                                                 type = 'button'
                                                 onClick = { () => toggleAmenities(room._id) }
-                                                className = 'inline-flex items-center gap-1 rounded-full bg-[#F2E9E1] px-3 py-1.5 font-mali text-xs text-[#8C7A70] transition hover:bg-[#E7DAD0] hover:text-[#55443B]'
+                                                className = 'inline-flex items-center gap-1 rounded-full bg-[#E8F0EE] px-3 py-1.5 font-mali text-xs text-[#475569] transition hover:bg-[#D4E2DF] hover:text-[#0F172A]'
                                             >
                                                 { isExpanded ? (
                                                     <>Show less <ChevronUp size = { 14 } /></>
@@ -403,18 +403,28 @@ const AllRooms = () => {
                                     </div>
 
                                     <div className = 'mt-auto flex flex-wrap items-center justify-between gap-3 pt-2'>
-                                        <p className = 'font-mali text-2xl font-semibold text-[#A96F58]'>
+                                        <p className = 'font-mali text-2xl font-semibold text-[#0F766E]'>
                                             { currency } { Number(room.pricePerNight).toLocaleString() }
-                                            <span className = 'text-sm font-normal text-[#8C7A70]'> / night</span>
+                                            <span className = 'text-sm font-normal text-[#64748B]'> / night</span>
                                         </p>
 
-                                        <button
-                                            type = 'button'
-                                            onClick = { () => { navigate(buildRoomUrl(room._id)); scrollTo(0, 0) } }
-                                            className = 'rounded-full bg-[#A96F58] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#8F5946]'
-                                        >
-                                            Select & Book
-                                        </button>
+                                        <div className = 'flex items-center gap-2'>
+                                            <button
+                                                type = 'button'
+                                                onClick = { () => { navigate(buildRoomUrl(room._id)); scrollTo(0, 0) } }
+                                                className = 'cursor-pointer rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#0F766E] hover:text-[#0F766E]'
+                                            >
+                                                Details
+                                            </button>
+                                            <button
+                                                type = 'button'
+                                                onClick = { () => { navigate(`${ buildRoomUrl(room._id) }#booking-form`); scrollTo(0, 0) } }
+                                                className = 'inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0F766E] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#115E59]'
+                                            >
+                                                <CalendarCheck2 size = { 14 } />
+                                                Book Now
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -424,12 +434,12 @@ const AllRooms = () => {
             </div>
 
             {/* Filters Sidebar */}
-            <div className = 'w-full shrink-0 rounded-2xl border border-[#E7DAD0] bg-[#FFFDFA] text-[#8C7A70] shadow-sm lg:sticky lg:top-28 lg:mt-4 lg:w-76'>
-                <div className = {`flex items-center justify-between border-[#E7DAD0] px-5 py-3.5 lg:border-b ${ openFilters ? 'border-b' : '' }`}>
-                    <p className = 'font-mali text-base font-semibold text-[#55443B]'>Filters</p>
+            <div className = 'w-full shrink-0 rounded-2xl border border-[#D4E2DF] bg-white text-[#475569] shadow-sm lg:sticky lg:top-28 lg:mt-4 lg:w-76'>
+                <div className = {`flex items-center justify-between border-[#D4E2DF] px-5 py-3.5 lg:border-b ${ openFilters ? 'border-b' : '' }`}>
+                    <p className = 'font-mali text-base font-semibold text-[#0F172A]'>Filters</p>
 
-                    <div className = 'flex items-center gap-3 text-xs text-[#A96F58]'>
-                        <button type = 'button' onClick = { clearFilters } className = 'cursor-pointer font-semibold hover:text-[#8F5946]'>
+                    <div className = 'flex items-center gap-3 text-xs text-[#0F766E]'>
+                        <button type = 'button' onClick = { clearFilters } className = 'cursor-pointer font-semibold hover:text-[#115E59]'>
                             CLEAR
                         </button>
                         <button type = 'button' onClick = { () => setOpenFilters(!openFilters) } className = 'font-semibold lg:hidden'>
@@ -440,7 +450,7 @@ const AllRooms = () => {
 
                 <div className = {`${ openFilters ? 'block' : 'hidden lg:block' }`}>
                     { checkInParam && checkOutParam && (
-                        <div className = 'border-b border-[#F0E5DC] px-5 py-4'>
+                        <div className = 'border-b border-[#E2ECE9] px-5 py-4'>
                             <CheckBox
                                 label = 'Available for selected dates'
                                 selected = { availableOnly }
@@ -450,7 +460,7 @@ const AllRooms = () => {
                     )}
 
                     <div className = 'px-5 pt-5'>
-                        <p className = 'pb-2 font-mali text-sm font-semibold text-[#55443B]'>Room Types</p>
+                        <p className = 'pb-2 font-mali text-sm font-semibold text-[#0F172A]'>Room Types</p>
                         { roomTypes.map((room, index) => (
                             <CheckBox
                                 key = { index }
@@ -462,7 +472,7 @@ const AllRooms = () => {
                     </div>
 
                     <div className = 'px-5 pt-5'>
-                        <p className = 'pb-2 font-mali text-sm font-semibold text-[#55443B]'>Price Range</p>
+                        <p className = 'pb-2 font-mali text-sm font-semibold text-[#0F172A]'>Price Range</p>
                         { priceRanges.map((range) => (
                             <CheckBox
                                 key = { range.key }
@@ -474,7 +484,7 @@ const AllRooms = () => {
                     </div>
 
                     <div className = 'px-5 pt-5 pb-7'>
-                        <p className = 'pb-2 font-mali text-sm font-semibold text-[#55443B]'>Sort By</p>
+                        <p className = 'pb-2 font-mali text-sm font-semibold text-[#0F172A]'>Sort By</p>
                         { sortOptions.map((option, index) => (
                             <RadioButton
                                 key = { index }

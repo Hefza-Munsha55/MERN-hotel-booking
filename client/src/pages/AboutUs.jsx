@@ -15,35 +15,35 @@ const nearbyIdeas = [
 
 const AboutUs = () => {
     return (
-        <main data-bupatara-visuals = 'v2' className = 'min-h-[70vh] bg-[#FAF7F2] text-[#51443D]'>
+        <main data-bupatara-visuals = 'v2' className = 'min-h-[70vh] bg-[#F3F7F6] text-[#0F172A]'>
 
             {/* ------ Hero Section ------ */}
-            <section className = 'relative overflow-hidden bg-gradient-to-br from-[#F5E9DE] via-[#FFFDFA] to-[#F1E5D9] px-6 pb-16 pt-32 md:px-16 md:pb-24 md:pt-40 lg:px-24 xl:px-32'>
-                <div className = 'pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#DDBBA4]/20 blur-3xl' />
-                <div className = 'pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-[#C47755]/10 blur-3xl' />
+            <section className = 'relative overflow-hidden bg-gradient-to-br from-[#DCF2EE] via-white to-[#E8F0EE] px-6 pb-16 pt-32 md:px-16 md:pb-24 md:pt-40 lg:px-24 xl:px-32'>
+                <div className = 'pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#5EEAD4]/20 blur-3xl' />
+                <div className = 'pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-[#0F766E]/10 blur-3xl' />
 
                 <div className = 'relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]'>
                     <div>
-                        <h1 className = 'mt-0 max-w-3xl font-mali text-4xl leading-tight text-[#51443D] md:text-5xl lg:text-6xl'>
+                        <h1 className = 'mt-0 max-w-3xl font-mali text-4xl leading-tight text-[#0F172A] md:text-5xl lg:text-6xl'>
                             A comfortable base for discovering the Old City.
                         </h1>
 
-                        <p className = 'mt-6 max-w-2xl text-base leading-8 text-[#817168] md:text-lg'>
+                        <p className = 'mt-6 max-w-2xl text-base leading-8 text-[#475569] md:text-lg'>
                             Welcome to Bupatara Chiangmai, a place to pause between city adventures. Located on Phra Pok Klao Road Soi 4 in the Phra Sing neighbourhood, the hotel puts you in a useful position for exploring Chiang Mai at your own pace.
                         </p>
 
                         <div className = 'mt-9 flex items-center gap-3'>
-                            <span className = 'h-px w-10 bg-[#C47755]' />
-                            <p className = 'text-xs font-medium tracking-[0.16em] text-[#A18473]'>
+                            <span className = 'h-px w-10 bg-[#0F766E]' />
+                            <p className = 'text-xs font-medium tracking-[0.16em] text-[#0F766E]'>
                                 YOUR CHIANG MAI EXPERIENCE
                             </p>
                         </div>
                     </div>
 
-                    <div className = 'group relative min-h-[340px] overflow-hidden rounded-[28px] border border-[#B8C2CC] shadow-xl shadow-[#725747]/15 transition-colors hover:border-[#8795A3] md:min-h-[470px]'>
+                    <div className = 'group relative min-h-[340px] overflow-hidden rounded-[28px] border border-[#CBD5E1] shadow-xl shadow-[#0F766E]/15 transition-colors hover:border-[#0F766E] md:min-h-[470px]'>
                         <img src = 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/611716159.jpg?k=e637a02e71e57efad7f41deec8eb11b9a6318fd85f85b140ba03bb4e0f4c9b82&o=' alt = 'Exterior of Hotel O Bupatara Chiangmai' loading = 'lazy' className = 'absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105' />
 
-                        <div className = 'absolute inset-0 bg-gradient-to-t from-[#2E211B]/85 via-[#2E211B]/10 to-transparent' />
+                        <div className = 'absolute inset-0 bg-gradient-to-t from-[#0B1F22]/85 via-[#0B1F22]/10 to-transparent' />
 
                         <div className = 'absolute inset-x-0 bottom-0 p-6 text-white md:p-8'>
                             <p className = 'text-xs font-semibold uppercase tracking-[0.2em] text-white'>The Bupatara point of view</p>
@@ -64,38 +64,38 @@ const AboutUs = () => {
             <section className = 'px-6 py-16 md:px-16 md:py-20 lg:px-24 xl:px-32'>
                 <div className = 'mx-auto max-w-6xl'>
                     <div className = 'max-w-3xl'>
-                        <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#D8B9A5] bg-[#EAD8CA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#A65F46] shadow-sm'>
+                        <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#99D5CB] bg-[#DCF2EE] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E] shadow-sm'>
                             <Compass size = {15} />
                             Our approach
                         </div>
 
-                        <h2 className = 'mt-3 font-mali text-3xl text-[#51443D] md:text-4xl'>
+                        <h2 className = 'mt-3 font-mali text-3xl text-[#0F172A] md:text-4xl'>
                             A neighbourhood stay, with space to explore.
                         </h2>
 
-                        <p className = 'mt-5 leading-8 text-[#817168]'>
+                        <p className = 'mt-5 leading-8 text-[#475569]'>
                             Chiang Mai is best enjoyed with a little flexibility. Start with the places you have been dreaming of, then let the cafés, food stalls, and smaller streets you find along the way become part of the trip. This page uses the hotel’s location as its starting point and offers a few ideas for planning your visit.
                         </p>
                     </div>
 
                     <div className = 'mt-10 grid gap-6 md:grid-cols-3'>
                         { values.map((item) => (
-                            <article key = { item.number } className = 'group overflow-hidden rounded-[22px] border border-[#E8DDD3] bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#725747]/10'>
+                            <article key = { item.number } className = 'group overflow-hidden rounded-[22px] border border-[#D4E2DF] bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#0F766E]/10'>
                                 <div className = 'relative h-48 overflow-hidden md:h-52'>
                                     <img src = { item.image } alt = { item.imageAlt } loading = 'lazy' className = 'h-full w-full object-cover transition duration-700 group-hover:scale-105' />
-                                    <span className = 'absolute left-4 top-4 rounded-full border border-white/70 bg-white/90 px-3 py-1 text-xs font-semibold tracking-widest text-[#A65F46] backdrop-blur'>
+                                    <span className = 'absolute left-4 top-4 rounded-full border border-white/70 bg-white/90 px-3 py-1 text-xs font-semibold tracking-widest text-[#0F766E] backdrop-blur'>
                                         { item.number }
                                     </span>
                                 </div>
 
                                 <div className = 'p-6 md:p-7'>
-                                    <h3 className = 'font-mali text-xl text-[#51443D]'>
+                                    <h3 className = 'font-mali text-xl text-[#0F172A]'>
                                         { item.title }
                                     </h3>
 
-                                    <div className = 'mt-3 h-0.5 w-9 rounded-full bg-[#C47755] transition-all duration-300 group-hover:w-16' />
+                                    <div className = 'mt-3 h-0.5 w-9 rounded-full bg-[#0F766E] transition-all duration-300 group-hover:w-16' />
 
-                                    <p className = 'mt-4 text-sm leading-7 text-[#918077]'>
+                                    <p className = 'mt-4 text-sm leading-7 text-[#475569]'>
                                         { item.description }
                                     </p>
                                 </div>
@@ -106,36 +106,36 @@ const AboutUs = () => {
             </section>
 
             {/* ------ Nearby Ideas ------ */}
-            <section className = 'bg-[#F2E9E1] px-6 py-16 md:px-16 md:py-20 lg:px-24 xl:px-32'>
+            <section className = 'bg-[#E8F0EE] px-6 py-16 md:px-16 md:py-20 lg:px-24 xl:px-32'>
                 <div className = 'mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]'>
                     <div>
-                        <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#D8B9A5] bg-[#EAD8CA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#A65F46] shadow-sm'>
+                        <div className = 'mb-3 inline-flex items-center gap-2 rounded-full border border-[#99D5CB] bg-[#DCF2EE] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E] shadow-sm'>
                             <MapPinned size = {15} />
                             Beyond the room
                         </div>
 
-                        <h2 className = 'mt-3 font-mali text-3xl text-[#51443D] md:text-4xl'>
+                        <h2 className = 'mt-3 font-mali text-3xl text-[#0F172A] md:text-4xl'>
                             Make Chiang Mai part of the stay.
                         </h2>
 
-                        <p className = 'mt-5 leading-8 text-[#817168]'>
+                        <p className = 'mt-5 leading-8 text-[#475569]'>
                             Use these ideas as a starting point, then plan around your own interests, weather, and pace.
                         </p>
                     </div>
 
                     <div className = 'grid gap-5 sm:grid-cols-2 xl:grid-cols-3'>
                         { nearbyIdeas.map((item) => (
-                            <article key = { item.title } className = 'group overflow-hidden rounded-[20px] border border-[#E8DDD3] bg-[#FFFDFA] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg'>
+                            <article key = { item.title } className = 'group overflow-hidden rounded-[20px] border border-[#D4E2DF] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg'>
                                 <div className = 'h-44 overflow-hidden'>
                                     <img src = { item.image } alt = { item.imageAlt } loading = 'lazy' className = 'h-full w-full object-cover transition duration-700 group-hover:scale-105' />
                                 </div>
 
                                 <div className = 'p-5 md:p-6'>
-                                    <h3 className = 'font-mali text-lg text-[#51443D]'>
+                                    <h3 className = 'font-mali text-lg text-[#0F172A]'>
                                         { item.title }
                                     </h3>
 
-                                    <p className = 'mt-2 text-sm leading-7 text-[#918077]'>
+                                    <p className = 'mt-2 text-sm leading-7 text-[#475569]'>
                                         { item.description }
                                     </p>
                                 </div>

@@ -1,22 +1,22 @@
 /* =========================================
-   BUPATARA OWNER THEME - PURPLE EDITION
+   BUPATARA OWNER THEME - EMERALD EDITION
    ========================================= */
 
 .owner-theme {
-    --owner-page: #F8F5FA;
-    --owner-card: #FFFDFF;
-    --owner-surface: #F4EFF8;
-    --owner-surface-soft: #F0EAF5;
-    --owner-border: #B8C2CC;
+    --owner-page: #F2F7F6;
+    --owner-card: #FFFFFF;
+    --owner-surface: #E9F2F0;
+    --owner-surface-soft: #E1ECE9;
+    --owner-border: #CBD5E1;
 
-    --owner-text: #352B43;
-    --owner-muted: #756A80;
+    --owner-text: #0F172A;
+    --owner-muted: #475569;
 
-    --owner-primary: #79649F;
-    --owner-primary-dark: #66517F;
-    --owner-primary-light: #B19BCF;
+    --owner-primary: #0F766E;
+    --owner-primary-dark: #115E59;
+    --owner-primary-light: #5EEAD4;
 
-    --owner-hover: #E7DDF1;
+    --owner-hover: #DCF2EE;
 
     min-height: 100vh;
     background-color: var(--owner-page) !important;
@@ -35,7 +35,7 @@
 }
 
 .owner-theme aside {
-    background-color: #F8F5FA !important;
+    background-color: #F2F7F6 !important;
     border-color: var(--owner-border) !important;
 }
 
@@ -62,17 +62,17 @@
    ========================================= */
 
 .owner-theme section[class*="bg-gradient-to-br"] {
-    background-color: #927AB5 !important;
+    background-color: #0F766E !important;
     background-image: linear-gradient(
         115deg,
-        #79649F 0%,
-        #927AB5 55%,
-        #B19BCF 100%
+        #0B2528 0%,
+        #0F4C4C 55%,
+        #0F766E 100%
     ) !important;
 
     color: #FFFFFF !important;
     border-color: transparent !important;
-    box-shadow: 0 12px 24px rgba(121, 100, 159, 0.16) !important;
+    box-shadow: 0 12px 24px rgba(15, 118, 110, 0.16) !important;
 }
 
 .owner-theme section[class*="bg-gradient-to-br"] h1,
@@ -113,7 +113,7 @@
 .owner-theme [class*="bg-[#fbf7f2]"],
 .owner-theme [class*="bg-[#fbf0e8]"],
 .owner-theme [class*="bg-[#fcf6f2]"] {
-    background-color: #F4EFF8 !important;
+    background-color: #E9F2F0 !important;
 }
 
 /* Selected / highlighted panels */
@@ -123,7 +123,7 @@
 .owner-theme [class*="bg-[#f7ece5]"],
 .owner-theme [class*="bg-[#f8f2ec]"],
 .owner-theme [class*="bg-[#f4ede7]"] {
-    background-color: #EEE6F5 !important;
+    background-color: #DCF2EE !important;
 }
 
 /* Keep category icon backgrounds colorful */
@@ -263,7 +263,7 @@
 .owner-theme :not(svg)[class*="text-[#985d48]"],
 .owner-theme :not(svg)[class*="text-[#965f49]"],
 .owner-theme :not(svg)[class*="text-[#76564b]"] {
-    color: #79649F !important;
+    color: #0F766E !important;
 }
 
 /* =========================================
@@ -273,20 +273,20 @@
 /* Do not apply a global SVG color.
    Keep orange, green, blue, pink and red icons untouched. */
 
-/* Only replace the previous coffee-brown icons with a vibrant purple */
+/* Only replace the previous coffee-brown icons with emerald */
 
 .owner-theme svg[class*="text-[#a66f58]"],
 .owner-theme svg[class*="text-[#a96f58]"],
 .owner-theme svg[class*="text-[#b87962]"],
 .owner-theme svg[class*="text-[#a77a63]"] {
-    color: #8C62B6 !important;
+    color: #0F766E !important;
 }
 
 /* Icon containers with their own SVG */
 .owner-theme span:has(> svg)[class*="text-[#a66f58]"],
 .owner-theme span:has(> svg)[class*="text-[#a96f58]"],
 .owner-theme span:has(> svg)[class*="text-[#b87962]"] {
-    color: #8C62B6 !important;
+    color: #0F766E !important;
 }
 
 /* =========================================
@@ -298,15 +298,15 @@
 }
 
 .owner-theme aside nav a[aria-current="page"] {
-    background-color: #E7DDF1 !important;
-    color: #4B3D5C !important;
-    border: 1px solid #D8CBE7;
-    box-shadow: 0 3px 9px rgba(88, 65, 111, 0.08) !important;
+    background-color: #DCF2EE !important;
+    color: #0F4C4C !important;
+    border: 1px solid #B7E0D8;
+    box-shadow: 0 3px 9px rgba(15, 118, 110, 0.08) !important;
 }
 
 .owner-theme aside nav a[aria-current="page"] > span {
     /* Do not overwrite the icon's individual color */
-    background-color: #F1EAF7 !important;
+    background-color: #E9F6F3 !important;
 }
 
 .owner-theme aside section > div {
@@ -318,46 +318,46 @@
    ========================================= */
 
 .owner-theme #bupataraRevenueGradient stop:first-child {
-    stop-color: #927AB5 !important;
+    stop-color: #0F766E !important;
 }
 
 .owner-theme #bupataraRevenueGradient stop:nth-child(2) {
-    stop-color: #B19BCF !important;
+    stop-color: #14B8A6 !important;
 }
 
 .owner-theme #bupataraRevenueGradient stop:last-child {
-    stop-color: #E2D7ED !important;
+    stop-color: #CCFBF1 !important;
 }
 
 .owner-theme #bupataraRevenueBarGradient stop:first-child {
-    stop-color: #A891C5 !important;
+    stop-color: #14B8A6 !important;
 }
 
 .owner-theme #bupataraRevenueBarGradient stop:last-child {
-    stop-color: #79649F !important;
+    stop-color: #0F766E !important;
 }
 
 .owner-theme .recharts-area-curve {
-    stroke: #79649F !important;
+    stroke: #0F766E !important;
 }
 
 .owner-theme .recharts-cartesian-grid line {
-    stroke: #E5DCEC !important;
+    stroke: #D4E2DF !important;
 }
 
 .owner-theme .recharts-cartesian-axis-tick-value {
-    fill: #756A80 !important;
+    fill: #475569 !important;
 }
 
 .owner-theme .recharts-tooltip-cursor {
-    fill: #E7DDF1 !important;
-    stroke: #C7B5D8 !important;
+    fill: #DCF2EE !important;
+    stroke: #99D5CB !important;
 }
 
 /* Dashboard revenue tooltip */
 .owner-theme [class*="min-w-[175px]"] {
-    background: linear-gradient(135deg, #514365, #79649F, #927AB5) !important;
-    border-color: #79649F !important;
+    background: linear-gradient(135deg, #0B2528, #0F4C4C, #0F766E) !important;
+    border-color: #0F766E !important;
 }
 
 /* =========================================
@@ -370,9 +370,9 @@
 .owner-theme label[class*="cursor-pointer"]:hover,
 .owner-theme select:hover,
 .owner-theme tr:hover {
-    background-color: #E7DDF1 !important;
-    border-color: #CBBBDD !important;
-    color: #4B3D5C !important;
+    background-color: #DCF2EE !important;
+    border-color: #99D5CB !important;
+    color: #0F4C4C !important;
 }
 
 /* Do not recolor explicitly colored SVG children */

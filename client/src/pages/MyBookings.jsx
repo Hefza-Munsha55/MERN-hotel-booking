@@ -22,7 +22,7 @@ const MyBookings = () => {
     const highlightedBookingId = searchParams.get('booked') || ''
     const { openSignIn } = useClerk()
 
-    const { axios, getToken, user, isLoaded, currency, language, navigate } = useAppContext()
+    const { axios, getToken, user, guestId, isLoaded, currency, language, navigate } = useAppContext()
 
     const [ bookings, setBookings ] = useState([])
     const [ loading, setLoading ] = useState(true)
@@ -50,21 +50,20 @@ const MyBookings = () => {
     }
 
     const fetchUserBookings = useCallback(async () => {
-        if (!user) {
-            setLoading(false)
-            return
-        }
-
         try {
             setLoading(true)
-            const token = await getToken()
-            if (!token) {
-                setLoading(false)
-                return
+            const headers = { 'x-guest-id': guestId }
+
+            if (user) {
+                const token = await getToken()
+                if (token) {
+                    headers.Authorization = `Bearer ${ token }`
+                }
             }
 
             const { data } = await axios.get('/api/bookings/user', {
-                headers: { Authorization: `Bearer ${ token }` }
+                headers,
+                params: { guestId },
             })
 
             if (data.success) {
@@ -77,7 +76,7 @@ const MyBookings = () => {
         } finally {
             setLoading(false)
         }
-    }, [ user, getToken, axios ])
+    }, [ user, guestId, getToken, axios ])
 
     useEffect(() => {
         if (!isLoaded) return
@@ -86,16 +85,18 @@ const MyBookings = () => {
 
     const handlePayment = async (bookingId) => {
         try {
-            const token = await getToken()
-            if (!token) {
-                toast.error('Please sign in again')
-                return
+            const headers = { 'x-guest-id': guestId }
+            if (user) {
+                const token = await getToken()
+                if (token) {
+                    headers.Authorization = `Bearer ${ token }`
+                }
             }
 
             const { data } = await axios.post(
                 '/api/bookings/stripe-payment',
-                { bookingId },
-                { headers: { Authorization: `Bearer ${ token }` } }
+                { bookingId, guestId },
+                { headers }
             )
 
             if (data.success && data.url) {
@@ -111,15 +112,17 @@ const MyBookings = () => {
     const handleCancelBooking = async (bookingId) => {
         try {
             setCancellingBookingId(bookingId)
-            const token = await getToken()
-
-            if (!token) {
-                toast.error('Please sign in again')
-                return
+            const headers = { 'x-guest-id': guestId }
+            if (user) {
+                const token = await getToken()
+                if (token) {
+                    headers.Authorization = `Bearer ${ token }`
+                }
             }
 
             const { data } = await axios.delete(`/api/bookings/${ bookingId }`, {
-                headers: { Authorization: `Bearer ${ token }` }
+                headers,
+                params: { guestId },
             })
 
             if (data.success) {
@@ -158,53 +161,45 @@ const MyBookings = () => {
 
     if (!isLoaded) {
         return (
-            <div className = 'flex min-h-screen items-center justify-center bg-[#FAF7F2]'>
-                <RefreshCw size = { 28 } className = 'animate-spin text-[#A96F58]' />
-            </div>
-        )
-    }
-
-    if (!user) {
-        return (
-            <div className = 'flex min-h-screen flex-col items-center justify-center bg-[#FAF7F2] px-4 py-32 text-center'>
-                <div className = 'w-full max-w-md rounded-3xl border border-[#B8C2CC] bg-[#FFFDFA] p-8 shadow-xl'>
-                    <Ticket size = { 42 } className = 'mx-auto text-[#A96F58]' />
-                    <h1 className = 'mt-4 font-mali text-2xl text-[#55443B]'>Sign In to View Your Bookings</h1>
-                    <p className = 'mt-2 text-sm text-[#8C7A70]'>
-                        Access your Chiang Mai room reservations, digital stay passes, and payment status.
-                    </p>
-                    <button
-                        type = 'button'
-                        onClick = { () => openSignIn() }
-                        className = 'mt-6 w-full rounded-full bg-[#A96F58] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#8F5946]'
-                    >
-                        Sign In / Create Account
-                    </button>
-                </div>
+            <div className = 'flex min-h-screen items-center justify-center bg-[#F3F7F6]'>
+                <RefreshCw size = { 28 } className = 'animate-spin text-[#0F766E]' />
             </div>
         )
     }
 
     return (
-        <div className = 'min-h-screen bg-[#FAF7F2] px-4 py-28 md:px-16 md:pt-32 md:pb-35 lg:px-24 xl:px-32'>
+        <div className = 'min-h-screen bg-[#F3F7F6] px-4 py-28 md:px-16 md:pt-32 md:pb-35 lg:px-24 xl:px-32'>
             <div className = 'mx-auto max-w-6xl'>
                 <div className = 'flex flex-wrap items-end justify-between gap-4'>
                     <Title
                         title = 'My Bookings'
                         subTitle = 'Manage your reservations, view digital stay passes, or settle payments.'
                         align = 'left'
-                        font = 'font-mali text-[#55443B]'
+                        font = 'font-mali text-[#0F172A]'
                     />
 
                     <button
                         type = 'button'
                         onClick = { () => navigate('/rooms') }
-                        className = 'inline-flex items-center gap-2 rounded-full bg-[#A96F58] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#8F5946]'
+                        className = 'inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0F766E] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#115E59]'
                     >
                         <BedDouble size = { 16 } />
                         Book Another Room
                     </button>
                 </div>
+
+                { !user && (
+                    <div className = 'mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D4E2DF] bg-white px-5 py-3.5 text-xs text-[#475569] shadow-xs'>
+                        <span>Showing reservations booked on this device without login.</span>
+                        <button
+                            type = 'button'
+                            onClick = { () => openSignIn() }
+                            className = 'cursor-pointer font-semibold text-[#0F766E] underline underline-offset-2 hover:text-[#115E59]'
+                        >
+                            Sign in to sync account
+                        </button>
+                    </div>
+                )}
 
                 {/* New Booking Banner */}
                 { highlightedBookingId && (
@@ -219,21 +214,21 @@ const MyBookings = () => {
 
                 {/* KPI Summary Cards */}
                 <div className = 'mt-8 grid grid-cols-2 gap-4 md:grid-cols-4'>
-                    <div className = 'rounded-2xl border border-[#E7DAD0] bg-[#FFFDFA] p-4 shadow-sm'>
-                        <p className = 'text-xs text-[#8C7A70]'>Total Bookings</p>
-                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#55443B]'>{ stats.total }</p>
+                    <div className = 'rounded-2xl border border-[#D4E2DF] bg-white p-4 shadow-sm'>
+                        <p className = 'text-xs text-[#64748B]'>Total Bookings</p>
+                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#0F172A]'>{ stats.total }</p>
                     </div>
-                    <div className = 'rounded-2xl border border-[#E7DAD0] bg-[#FFFDFA] p-4 shadow-sm'>
-                        <p className = 'text-xs text-[#8C7A70]'>Active Stays</p>
-                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#27834A]'>{ stats.active }</p>
+                    <div className = 'rounded-2xl border border-[#D4E2DF] bg-white p-4 shadow-sm'>
+                        <p className = 'text-xs text-[#64748B]'>Active Stays</p>
+                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#15803D]'>{ stats.active }</p>
                     </div>
-                    <div className = 'rounded-2xl border border-[#E7DAD0] bg-[#FFFDFA] p-4 shadow-sm'>
-                        <p className = 'text-xs text-[#8C7A70]'>Paid Reservations</p>
-                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#A96F58]'>{ stats.paid }</p>
+                    <div className = 'rounded-2xl border border-[#D4E2DF] bg-white p-4 shadow-sm'>
+                        <p className = 'text-xs text-[#64748B]'>Paid Reservations</p>
+                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#0F766E]'>{ stats.paid }</p>
                     </div>
-                    <div className = 'rounded-2xl border border-[#E7DAD0] bg-[#FFFDFA] p-4 shadow-sm'>
-                        <p className = 'text-xs text-[#8C7A70]'>Active Stay Value</p>
-                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#55443B]'>
+                    <div className = 'rounded-2xl border border-[#D4E2DF] bg-white p-4 shadow-sm'>
+                        <p className = 'text-xs text-[#64748B]'>Active Stay Value</p>
+                        <p className = 'mt-1 font-mali text-2xl font-semibold text-[#0F172A]'>
                             { currency } { stats.totalValue.toLocaleString() }
                         </p>
                     </div>
@@ -253,8 +248,8 @@ const MyBookings = () => {
                             onClick = { () => setActiveTab(tab.key) }
                             className = {`rounded-full border px-4 py-2 text-xs font-semibold transition ${
                                 activeTab === tab.key
-                                    ? 'border-[#A96F58] bg-[#A96F58] text-white'
-                                    : 'border-[#E7DAD0] bg-[#FFFDFA] text-[#55443B] hover:border-[#A96F58]'
+                                    ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                                    : 'border-[#D4E2DF] bg-white text-[#0F172A] hover:border-[#0F766E]'
                             }`}
                         >
                             { tab.label }
@@ -265,20 +260,20 @@ const MyBookings = () => {
                 {/* Bookings List */}
                 <div className = 'mt-6 space-y-5'>
                     { loading ? (
-                        <div className = 'flex min-h-48 items-center justify-center rounded-2xl border border-[#E7DAD0] bg-[#FFFDFA]'>
-                            <RefreshCw size = { 24 } className = 'animate-spin text-[#A96F58]' />
+                        <div className = 'flex min-h-48 items-center justify-center rounded-2xl border border-[#D4E2DF] bg-white'>
+                            <RefreshCw size = { 24 } className = 'animate-spin text-[#0F766E]' />
                         </div>
                     ) : filteredBookings.length === 0 ? (
-                        <div className = 'flex flex-col items-center justify-center rounded-3xl border border-[#E7DAD0] bg-[#FFFDFA] px-6 py-16 text-center'>
-                            <Sparkles size = { 34 } className = 'text-[#A96F58]' />
-                            <h3 className = 'mt-3 font-mali text-xl text-[#55443B]'>No bookings in this view</h3>
-                            <p className = 'mt-1 max-w-sm text-sm text-[#8C7A70]'>
+                        <div className = 'flex flex-col items-center justify-center rounded-3xl border border-[#D4E2DF] bg-white px-6 py-16 text-center'>
+                            <Sparkles size = { 34 } className = 'text-[#0F766E]' />
+                            <h3 className = 'mt-3 font-mali text-xl text-[#0F172A]'>No bookings in this view</h3>
+                            <p className = 'mt-1 max-w-sm text-sm text-[#475569]'>
                                 Explore our Old City rooms and reserve your Chiang Mai stay in just a few clicks.
                             </p>
                             <button
                                 type = 'button'
                                 onClick = { () => navigate('/rooms') }
-                                className = 'mt-5 rounded-full bg-[#A96F58] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#8F5946]'
+                                className = 'mt-5 cursor-pointer rounded-full bg-[#0F766E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#115E59]'
                             >
                                 Explore Rooms
                             </button>
@@ -296,10 +291,10 @@ const MyBookings = () => {
                             return (
                                 <article
                                     key = { booking._id }
-                                    className = {`overflow-hidden rounded-2xl border bg-[#FFFDFA] p-5 shadow-sm transition hover:shadow-md md:p-6 ${
+                                    className = {`overflow-hidden rounded-2xl border bg-white p-5 shadow-sm transition hover:shadow-md md:p-6 ${
                                         isHighlighted
-                                            ? 'border-[#27834A] ring-2 ring-[#27834A]/20'
-                                            : 'border-[#E7DAD0]'
+                                            ? 'border-[#15803D] ring-2 ring-[#15803D]/20'
+                                            : 'border-[#D4E2DF]'
                                     } ${ isCancelled ? 'opacity-75' : '' }`}
                                 >
                                     <div className = 'grid grid-cols-1 gap-6 md:grid-cols-[1.5fr_1fr_0.9fr] md:items-center'>
@@ -308,33 +303,33 @@ const MyBookings = () => {
                                             <img
                                                 src = { roomImg }
                                                 alt = { roomTitle }
-                                                className = 'h-36 w-full shrink-0 rounded-xl border border-[#E7DAD0] bg-[#F5EEE7] object-cover sm:w-44'
+                                                className = 'h-36 w-full shrink-0 rounded-xl border border-[#D4E2DF] bg-[#E8F0EE] object-cover sm:w-44'
                                             />
 
                                             <div className = 'min-w-0 space-y-1.5'>
                                                 <div className = 'flex flex-wrap items-center gap-2'>
-                                                    <span className = 'rounded-md bg-[#F2E9E1] px-2 py-0.5 text-[11px] font-semibold text-[#8C7A70]'>
+                                                    <span className = 'rounded-md bg-[#E8F0EE] px-2 py-0.5 text-[11px] font-semibold text-[#475569]'>
                                                         #{ String(booking._id).slice(-8).toUpperCase() }
                                                     </span>
                                                     <span className = {`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                                                         isCancelled
                                                             ? 'bg-[#FDE8E7] text-[#BD3F3C]'
-                                                            : 'bg-[#E4F3E8] text-[#27834A]'
+                                                            : 'bg-[#E4F3E8] text-[#15803D]'
                                                     }`}>
                                                         { isCancelled ? 'Cancelled' : 'Confirmed' }
                                                     </span>
                                                 </div>
 
-                                                <h3 className = 'font-mali text-xl font-semibold text-[#51443D]'>
+                                                <h3 className = 'font-mali text-xl font-semibold text-[#0F172A]'>
                                                     { roomTitle }
                                                 </h3>
 
-                                                <p className = 'flex items-center gap-1.5 text-xs text-[#8C7A70]'>
-                                                    <MapPin size = { 13 } className = 'shrink-0 text-[#A96F58]' />
+                                                <p className = 'flex items-center gap-1.5 text-xs text-[#64748B]'>
+                                                    <MapPin size = { 13 } className = 'shrink-0 text-[#0F766E]' />
                                                     <span className = 'truncate'>{ hotelTitle } · { hotelAddress }</span>
                                                 </p>
 
-                                                <div className = 'flex flex-wrap items-center gap-3 text-xs text-[#8C7A70]'>
+                                                <div className = 'flex flex-wrap items-center gap-3 text-xs text-[#475569]'>
                                                     <span className = 'inline-flex items-center gap-1'>
                                                         <Users size = { 13 } />
                                                         { booking.guests } Guests ({ booking.adults ?? booking.guests }A, { booking.children ?? 0 }C)
@@ -345,9 +340,9 @@ const MyBookings = () => {
                                                     </span>
                                                 </div>
 
-                                                <p className = 'pt-1 font-mali text-lg font-semibold text-[#A96F58]'>
+                                                <p className = 'pt-1 font-mali text-lg font-semibold text-[#0F766E]'>
                                                     { currency } { Number(booking.totalPrice || 0).toLocaleString() }
-                                                    <span className = 'ml-2 text-xs font-normal text-[#8C7A70]'>
+                                                    <span className = 'ml-2 text-xs font-normal text-[#64748B]'>
                                                         ({ booking.paymentMethod || 'Pay At Hotel' })
                                                     </span>
                                                 </p>
@@ -355,27 +350,27 @@ const MyBookings = () => {
                                         </div>
 
                                         {/* Dates */}
-                                        <div className = 'flex items-center gap-6 rounded-xl border border-[#F0E5DC] bg-[#FAF7F2] p-4'>
+                                        <div className = 'flex items-center gap-6 rounded-xl border border-[#D4E2DF] bg-[#F3F7F6] p-4'>
                                             <div>
-                                                <p className = 'flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#8C7A70]'>
+                                                <p className = 'flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#64748B]'>
                                                     <CalendarDays size = { 12 } /> Check-in
                                                 </p>
-                                                <p className = 'mt-1 text-sm font-semibold text-[#51443D]'>
+                                                <p className = 'mt-1 text-sm font-semibold text-[#0F172A]'>
                                                     { formatBookingDate(booking.checkInDate) }
                                                 </p>
-                                                <p className = 'text-[11px] text-[#8C7A70]'>From 2:00 PM</p>
+                                                <p className = 'text-[11px] text-[#64748B]'>From 2:00 PM</p>
                                             </div>
 
-                                            <div className = 'h-8 w-px bg-[#E7DAD0]' />
+                                            <div className = 'h-8 w-px bg-[#D4E2DF]' />
 
                                             <div>
-                                                <p className = 'flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#8C7A70]'>
+                                                <p className = 'flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#64748B]'>
                                                     <CalendarDays size = { 12 } /> Check-out
                                                 </p>
-                                                <p className = 'mt-1 text-sm font-semibold text-[#51443D]'>
+                                                <p className = 'mt-1 text-sm font-semibold text-[#0F172A]'>
                                                     { formatBookingDate(booking.checkOutDate) }
                                                 </p>
-                                                <p className = 'text-[11px] text-[#8C7A70]'>Until 12:00 PM</p>
+                                                <p className = 'text-[11px] text-[#64748B]'>Until 12:00 PM</p>
                                             </div>
                                         </div>
 
@@ -383,10 +378,10 @@ const MyBookings = () => {
                                         <div className = 'flex flex-col items-start gap-2.5 md:items-end'>
                                             <div className = {`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
                                                 booking.isPaid
-                                                    ? 'bg-[#E4F3E8] text-[#27834A]'
-                                                    : 'bg-[#FFF0E5] text-[#D66A32]'
+                                                    ? 'bg-[#E4F3E8] text-[#15803D]'
+                                                    : 'bg-[#FEF3C7] text-[#B45309]'
                                             }`}>
-                                                <span className = {`h-2 w-2 rounded-full ${ booking.isPaid ? 'bg-[#35A85D]' : 'bg-[#F08A45]' }`} />
+                                                <span className = {`h-2 w-2 rounded-full ${ booking.isPaid ? 'bg-[#16A34A]' : 'bg-[#D97706]' }`} />
                                                 { booking.isPaid ? (booking.isRefunded ? 'Paid (Refunded)' : 'Paid') : 'Unpaid' }
                                             </div>
 
@@ -394,7 +389,7 @@ const MyBookings = () => {
                                                 <button
                                                     type = 'button'
                                                     onClick = { () => setPassBooking(booking) }
-                                                    className = 'inline-flex items-center gap-1.5 rounded-full border border-[#B8C2CC] bg-white px-4 py-2 text-xs font-semibold text-[#55443B] transition hover:border-[#A96F58] hover:text-[#A96F58]'
+                                                    className = 'inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#0F766E] hover:text-[#0F766E]'
                                                 >
                                                     <Ticket size = { 13 } />
                                                     Stay Pass
@@ -405,7 +400,7 @@ const MyBookings = () => {
                                                         <button
                                                             type = 'button'
                                                             onClick = { () => handlePayment(booking._id) }
-                                                            className = 'inline-flex items-center gap-1.5 rounded-full bg-[#C47755] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#A85D40]'
+                                                            className = 'inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#115E59]'
                                                         >
                                                             <CreditCard size = { 13 } />
                                                             Pay Now
@@ -414,7 +409,7 @@ const MyBookings = () => {
                                                         <button
                                                             type = 'button'
                                                             onClick = { () => setCancelTarget(booking) }
-                                                            className = 'inline-flex items-center gap-1.5 rounded-full border border-[#F2C5C1] bg-[#FFF0EF] px-4 py-2 text-xs font-semibold text-[#D65C55] transition hover:bg-[#FCE0DD]'
+                                                            className = 'inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F2C5C1] bg-[#FFF0EF] px-4 py-2 text-xs font-semibold text-[#D65C55] transition hover:bg-[#FCE0DD]'
                                                         >
                                                             <Trash2 size = { 13 } />
                                                             Cancel
@@ -426,8 +421,8 @@ const MyBookings = () => {
                                     </div>
 
                                     { booking.specialRequests && (
-                                        <p className = 'mt-4 border-t border-[#F0E5DC] pt-3 text-xs text-[#8C7A70]'>
-                                            <span className = 'font-semibold text-[#55443B]'>Special Request: </span>
+                                        <p className = 'mt-4 border-t border-[#E2ECE9] pt-3 text-xs text-[#475569]'>
+                                            <span className = 'font-semibold text-[#0F172A]'>Special Request: </span>
                                             { booking.specialRequests }
                                         </p>
                                     )}
@@ -444,17 +439,17 @@ const MyBookings = () => {
                     onClick = { (e) => e.target === e.currentTarget && setCancelTarget(null) }
                     className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4'
                 >
-                    <div className = 'w-full max-w-md rounded-2xl border border-[#B8C2CC] bg-[#FFFDFA] p-6 shadow-2xl'>
-                        <h3 className = 'font-mali text-xl font-semibold text-[#55443B]'>Cancel This Reservation?</h3>
-                        <p className = 'mt-2 text-sm text-[#8C7A70]'>
-                            Are you sure you want to cancel your stay in <span className = 'font-semibold text-[#55443B]'>{ cancelTarget.room?.roomType || cancelTarget.roomName }</span> ({ formatBookingDate(cancelTarget.checkInDate) } – { formatBookingDate(cancelTarget.checkOutDate) })?
+                    <div className = 'w-full max-w-md rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl'>
+                        <h3 className = 'font-mali text-xl font-semibold text-[#0F172A]'>Cancel This Reservation?</h3>
+                        <p className = 'mt-2 text-sm text-[#475569]'>
+                            Are you sure you want to cancel your stay in <span className = 'font-semibold text-[#0F172A]'>{ cancelTarget.room?.roomType || cancelTarget.roomName }</span> ({ formatBookingDate(cancelTarget.checkInDate) } – { formatBookingDate(cancelTarget.checkOutDate) })?
                         </p>
 
                         <div className = 'mt-6 flex justify-end gap-3'>
                             <button
                                 type = 'button'
                                 onClick = { () => setCancelTarget(null) }
-                                className = 'rounded-xl border border-[#B8C2CC] bg-white px-5 py-2 text-xs font-semibold text-[#55443B]'
+                                className = 'rounded-xl border border-[#CBD5E1] bg-white px-5 py-2 text-xs font-semibold text-[#0F172A]'
                             >
                                 Keep Booking
                             </button>
@@ -477,8 +472,8 @@ const MyBookings = () => {
                     onClick = { (e) => e.target === e.currentTarget && setPassBooking(null) }
                     className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-4 py-6 backdrop-blur-xs'
                 >
-                    <div className = 'w-full max-w-lg overflow-hidden rounded-3xl border border-[#B8C2CC] bg-[#FFFDFA] shadow-2xl'>
-                        <div className = 'flex items-center justify-between bg-gradient-to-r from-[#493832] to-[#8C5B47] px-6 py-5 text-white'>
+                    <div className = 'w-full max-w-lg overflow-hidden rounded-3xl border border-[#CBD5E1] bg-white shadow-2xl'>
+                        <div className = 'flex items-center justify-between bg-gradient-to-r from-[#0B2528] to-[#0F766E] px-6 py-5 text-white'>
                             <div>
                                 <p className = 'text-[11px] uppercase tracking-[0.2em] text-white/75'>Bupatara Chiangmai</p>
                                 <h3 className = 'mt-1 font-mali text-xl font-semibold'>Digital Stay Pass</h3>
@@ -489,50 +484,50 @@ const MyBookings = () => {
                         </div>
 
                         <div className = 'space-y-4 p-6'>
-                            <div className = 'flex items-center justify-between rounded-2xl border border-dashed border-[#B8C2CC] bg-[#FAF7F2] p-4'>
+                            <div className = 'flex items-center justify-between rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F3F7F6] p-4'>
                                 <div>
-                                    <p className = 'text-xs text-[#8C7A70]'>Booking Reference</p>
-                                    <p className = 'font-mali text-lg font-bold tracking-wider text-[#55443B]'>
+                                    <p className = 'text-xs text-[#64748B]'>Booking Reference</p>
+                                    <p className = 'font-mali text-lg font-bold tracking-wider text-[#0F172A]'>
                                         BP-{ String(passBooking._id).slice(-8).toUpperCase() }
                                     </p>
-                                    <p className = 'mt-1 text-xs text-[#A96F58]'>
-                                        Guest: { passBooking.guestName || user.fullName || 'Valued Guest' }
+                                    <p className = 'mt-1 text-xs text-[#0F766E]'>
+                                        Guest: { passBooking.guestName || user?.fullName || 'Valued Guest' }
                                     </p>
                                 </div>
-                                <div className = 'flex h-16 w-16 items-center justify-center rounded-xl border border-[#E7DAD0] bg-white text-[#55443B]'>
+                                <div className = 'flex h-16 w-16 items-center justify-center rounded-xl border border-[#D4E2DF] bg-white text-[#0F172A]'>
                                     <QrCode size = { 42 } />
                                 </div>
                             </div>
 
                             <div className = 'grid grid-cols-2 gap-4 text-sm'>
                                 <div>
-                                    <p className = 'text-xs text-[#8C7A70]'>Room</p>
-                                    <p className = 'font-semibold text-[#55443B]'>{ passBooking.room?.roomType || passBooking.roomName }</p>
+                                    <p className = 'text-xs text-[#64748B]'>Room</p>
+                                    <p className = 'font-semibold text-[#0F172A]'>{ passBooking.room?.roomType || passBooking.roomName }</p>
                                 </div>
                                 <div>
-                                    <p className = 'text-xs text-[#8C7A70]'>Status</p>
-                                    <p className = 'font-semibold capitalize text-[#55443B]'>
+                                    <p className = 'text-xs text-[#64748B]'>Status</p>
+                                    <p className = 'font-semibold capitalize text-[#0F172A]'>
                                         { passBooking.status } · { passBooking.isPaid ? 'Paid' : 'Pay At Hotel' }
                                     </p>
                                 </div>
                                 <div>
-                                    <p className = 'text-xs text-[#8C7A70]'>Check-in</p>
-                                    <p className = 'font-semibold text-[#55443B]'>{ formatBookingDate(passBooking.checkInDate) } (14:00)</p>
+                                    <p className = 'text-xs text-[#64748B]'>Check-in</p>
+                                    <p className = 'font-semibold text-[#0F172A]'>{ formatBookingDate(passBooking.checkInDate) } (14:00)</p>
                                 </div>
                                 <div>
-                                    <p className = 'text-xs text-[#8C7A70]'>Check-out</p>
-                                    <p className = 'font-semibold text-[#55443B]'>{ formatBookingDate(passBooking.checkOutDate) } (12:00)</p>
+                                    <p className = 'text-xs text-[#64748B]'>Check-out</p>
+                                    <p className = 'font-semibold text-[#0F172A]'>{ formatBookingDate(passBooking.checkOutDate) } (12:00)</p>
                                 </div>
                             </div>
 
-                            <div className = 'border-t border-[#E7DAD0] pt-4 text-xs text-[#8C7A70]'>
-                                <p><strong className = 'text-[#55443B]'>Address:</strong> { passBooking.hotel?.address || '12/1 Phra Pok Klao Road, Soi 4, Chiang Mai 50200' }</p>
-                                <p className = 'mt-1'><strong className = 'text-[#55443B]'>Front Desk:</strong> { passBooking.hotel?.contact || '+66 53 814 679' }</p>
+                            <div className = 'border-t border-[#D4E2DF] pt-4 text-xs text-[#475569]'>
+                                <p><strong className = 'text-[#0F172A]'>Address:</strong> { passBooking.hotel?.address || '12/1 Phra Pok Klao Road, Soi 4, Chiang Mai 50200' }</p>
+                                <p className = 'mt-1'><strong className = 'text-[#0F172A]'>Front Desk:</strong> { passBooking.hotel?.contact || '+66 53 814 679' }</p>
                             </div>
 
-                            <div className = 'flex items-center justify-between rounded-xl bg-[#F5EEE7] px-4 py-3'>
-                                <span className = 'text-sm font-semibold text-[#55443B]'>Total Stay Amount</span>
-                                <span className = 'font-mali text-xl font-bold text-[#A96F58]'>
+                            <div className = 'flex items-center justify-between rounded-xl bg-[#E8F0EE] px-4 py-3'>
+                                <span className = 'text-sm font-semibold text-[#0F172A]'>Total Stay Amount</span>
+                                <span className = 'font-mali text-xl font-bold text-[#0F766E]'>
                                     { currency } { Number(passBooking.totalPrice || 0).toLocaleString() }
                                 </span>
                             </div>
@@ -541,7 +536,7 @@ const MyBookings = () => {
                                 <button
                                     type = 'button'
                                     onClick = { () => window.print() }
-                                    className = 'inline-flex items-center gap-2 rounded-xl bg-[#A96F58] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#8F5946]'
+                                    className = 'inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0F766E] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#115E59]'
                                 >
                                     <Printer size = { 15 } />
                                     Print Pass

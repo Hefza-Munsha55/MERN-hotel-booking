@@ -41,8 +41,8 @@ const ChiangMaiConcierge = () => {
     return (
         <div className = 'no-print fixed bottom-5 right-5 z-40'>
             { isOpen && (
-                <div className = 'mb-3 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-[#B8C2CC] bg-[#FFFDFA] shadow-2xl'>
-                    <div className = 'flex items-center justify-between bg-gradient-to-r from-[#493832] via-[#76564b] to-[#a27560] px-5 py-4 text-white'>
+                <div className = 'mb-3 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-[#CBD5E1] bg-white shadow-2xl'>
+                    <div className = 'flex items-center justify-between bg-gradient-to-r from-[#0B2528] via-[#0F4C4C] to-[#0F766E] px-5 py-4 text-white'>
                         <div className = 'flex items-center gap-2.5'>
                             <Sparkles size = { 18 } />
                             <div>
@@ -61,7 +61,7 @@ const ChiangMaiConcierge = () => {
                     </div>
 
                     {/* Tabs */}
-                    <div className = 'flex border-b border-[#E7DAD0] bg-[#FAF7F2] px-3 pt-2 text-xs font-semibold'>
+                    <div className = 'flex border-b border-[#D4E2DF] bg-[#F3F7F6] px-3 pt-2 text-xs font-semibold'>
                         {[
                             { id: 'matcher', label: 'Room Matcher' },
                             { id: 'guide', label: 'Old City Walk' },
@@ -73,8 +73,8 @@ const ChiangMaiConcierge = () => {
                                 onClick = { () => setActiveTab(tab.id) }
                                 className = {`flex-1 rounded-t-xl px-2 py-2.5 transition ${
                                     activeTab === tab.id
-                                        ? 'bg-[#FFFDFA] text-[#A96F58] shadow-xs'
-                                        : 'text-[#8C7A70] hover:text-[#55443B]'
+                                        ? 'bg-white text-[#0F766E] shadow-xs'
+                                        : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                             >
                                 { tab.label }
@@ -87,11 +87,11 @@ const ChiangMaiConcierge = () => {
                             <div className = 'space-y-4'>
                                 <div className = 'grid grid-cols-2 gap-3 text-xs'>
                                     <div>
-                                        <label className = 'mb-1 block font-semibold text-[#55443B]'>Guests</label>
+                                        <label className = 'mb-1 block font-semibold text-[#0F172A]'>Guests</label>
                                         <select
                                             value = { guestCount }
                                             onChange = { (e) => setGuestCount(Number(e.target.value)) }
-                                            className = 'w-full rounded-xl border border-[#B8C2CC] bg-white px-2.5 py-2 text-[#55443B]'
+                                            className = 'w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 py-2 text-[#0F172A]'
                                         >
                                             {[ 1, 2, 3, 4, 5 ].map((num) => (
                                                 <option key = { num } value = { num }>{ num } { num === 1 ? 'Guest' : 'Guests' }</option>
@@ -99,11 +99,11 @@ const ChiangMaiConcierge = () => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className = 'mb-1 block font-semibold text-[#55443B]'>Max / Night</label>
+                                        <label className = 'mb-1 block font-semibold text-[#0F172A]'>Max / Night</label>
                                         <select
                                             value = { maxBudget }
                                             onChange = { (e) => setMaxBudget(Number(e.target.value)) }
-                                            className = 'w-full rounded-xl border border-[#B8C2CC] bg-white px-2.5 py-2 text-[#55443B]'
+                                            className = 'w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 py-2 text-[#0F172A]'
                                         >
                                             <option value = { 2500 }>Up to { currency }2,500</option>
                                             <option value = { 4000 }>Up to { currency }4,000</option>
@@ -126,8 +126,8 @@ const ChiangMaiConcierge = () => {
                                             onClick = { () => setVibe(option.id) }
                                             className = {`rounded-full border px-3 py-1 font-semibold transition ${
                                                 vibe === option.id
-                                                    ? 'border-[#A96F58] bg-[#A96F58] text-white'
-                                                    : 'border-[#E7DAD0] bg-[#FAF7F2] text-[#55443B]'
+                                                    ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                                                    : 'border-[#D4E2DF] bg-[#F3F7F6] text-[#0F172A]'
                                             }`}
                                         >
                                             { option.label }
@@ -139,7 +139,7 @@ const ChiangMaiConcierge = () => {
                                     { matchedRooms.length ? matchedRooms.map((room) => (
                                         <div
                                             key = { room._id }
-                                            className = 'flex items-center justify-between gap-3 rounded-2xl border border-[#E7DAD0] bg-[#FAF7F2] p-2.5'
+                                            className = 'flex items-center justify-between gap-3 rounded-2xl border border-[#D4E2DF] bg-[#F3F7F6] p-2.5'
                                         >
                                             <div className = 'flex min-w-0 items-center gap-2.5'>
                                                 <img
@@ -148,8 +148,8 @@ const ChiangMaiConcierge = () => {
                                                     className = 'h-12 w-14 shrink-0 rounded-xl object-cover'
                                                 />
                                                 <div className = 'min-w-0'>
-                                                    <p className = 'truncate font-mali text-xs font-semibold text-[#55443B]'>{ room.roomType }</p>
-                                                    <p className = 'text-[11px] font-semibold text-[#A96F58]'>
+                                                    <p className = 'truncate font-mali text-xs font-semibold text-[#0F172A]'>{ room.roomType }</p>
+                                                    <p className = 'text-[11px] font-semibold text-[#0F766E]'>
                                                         { currency } { Number(room.pricePerNight).toLocaleString() } / night
                                                     </p>
                                                 </div>
@@ -158,16 +158,16 @@ const ChiangMaiConcierge = () => {
                                                 type = 'button'
                                                 onClick = { () => {
                                                     setIsOpen(false)
-                                                    navigate(`/rooms/${ room._id }`)
+                                                    navigate(`/rooms/${ room._id }#booking-form`)
                                                     scrollTo(0, 0)
                                                 }}
-                                                className = 'inline-flex shrink-0 items-center gap-1 rounded-full bg-[#A96F58] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#8F5946]'
+                                                className = 'inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#0F766E] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#115E59]'
                                             >
-                                                Book <ArrowRight size = { 12 } />
+                                                Book Now <ArrowRight size = { 12 } />
                                             </button>
                                         </div>
                                     )) : (
-                                        <p className = 'rounded-xl bg-[#FAF7F2] p-3 text-center text-xs text-[#8C7A70]'>
+                                        <p className = 'rounded-xl bg-[#F3F7F6] p-3 text-center text-xs text-[#64748B]'>
                                             Try increasing your budget or choosing "Any Vibe" to see more rooms.
                                         </p>
                                     )}
@@ -178,16 +178,16 @@ const ChiangMaiConcierge = () => {
                         { activeTab === 'guide' && (
                             <div className = 'space-y-3'>
                                 { oldCitySpots.map((spot) => (
-                                    <div key = { spot.name } className = 'rounded-2xl border border-[#E7DAD0] bg-[#FAF7F2] p-3'>
+                                    <div key = { spot.name } className = 'rounded-2xl border border-[#D4E2DF] bg-[#F3F7F6] p-3'>
                                         <div className = 'flex items-center justify-between'>
-                                            <p className = 'flex items-center gap-1.5 font-mali text-xs font-semibold text-[#55443B]'>
-                                                <MapPin size = { 13 } className = 'text-[#A96F58]' /> { spot.name }
+                                            <p className = 'flex items-center gap-1.5 font-mali text-xs font-semibold text-[#0F172A]'>
+                                                <MapPin size = { 13 } className = 'text-[#0F766E]' /> { spot.name }
                                             </p>
-                                            <span className = 'inline-flex items-center gap-1 rounded-full bg-[#EAD8CA] px-2 py-0.5 text-[10px] font-semibold text-[#A65F46]'>
+                                            <span className = 'inline-flex items-center gap-1 rounded-full bg-[#DCF2EE] px-2 py-0.5 text-[10px] font-semibold text-[#0F766E]'>
                                                 <Clock size = { 10 } /> { spot.walk }
                                             </span>
                                         </div>
-                                        <p className = 'mt-1.5 text-[11px] leading-5 text-[#8C7A70]'>{ spot.tip }</p>
+                                        <p className = 'mt-1.5 text-[11px] leading-5 text-[#475569]'>{ spot.tip }</p>
                                     </div>
                                 ))}
                             </div>
@@ -196,9 +196,9 @@ const ChiangMaiConcierge = () => {
                         { activeTab === 'faq' && (
                             <div className = 'space-y-3'>
                                 { stayFaqs.map((item) => (
-                                    <div key = { item.q } className = 'rounded-2xl border border-[#E7DAD0] bg-[#FAF7F2] p-3'>
-                                        <p className = 'font-mali text-xs font-semibold text-[#55443B]'>{ item.q }</p>
-                                        <p className = 'mt-1 text-[11px] leading-5 text-[#8C7A70]'>{ item.a }</p>
+                                    <div key = { item.q } className = 'rounded-2xl border border-[#D4E2DF] bg-[#F3F7F6] p-3'>
+                                        <p className = 'font-mali text-xs font-semibold text-[#0F172A]'>{ item.q }</p>
+                                        <p className = 'mt-1 text-[11px] leading-5 text-[#475569]'>{ item.a }</p>
                                     </div>
                                 ))}
                             </div>
@@ -210,7 +210,7 @@ const ChiangMaiConcierge = () => {
             <button
                 type = 'button'
                 onClick = { () => setIsOpen((prev) => !prev) }
-                className = 'ml-auto flex items-center gap-2 rounded-full bg-gradient-to-r from-[#55443B] to-[#A96F58] px-4 py-3 text-xs font-semibold text-white shadow-xl shadow-[#55443B]/25 transition hover:scale-105 active:scale-95'
+                className = 'ml-auto flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#0B2528] to-[#0F766E] px-4 py-3 text-xs font-semibold text-white shadow-xl shadow-[#0F766E]/25 transition hover:scale-105 active:scale-95'
             >
                 { isOpen ? <Compass size = { 18 } /> : <MessageCircleHeart size = { 18 } /> }
                 <span>{ isOpen ? 'Hide Concierge' : 'Stay Concierge' }</span>

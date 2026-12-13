@@ -99,66 +99,66 @@ const createBookingEmailHtml = ({ booking, guestName, hotelName, roomName, price
     const guests = Number(booking.guests ?? adults + children);
 
     return `
-        <div style="margin: 0; padding: 32px 16px; background-color: #FAF7F2; font-family: Arial, sans-serif; color: #55443B;">
-            <div style="max-width: 600px; margin: 0 auto; padding: 32px; background-color: #FFFDFA; border: 1px solid #E7DAD0; border-radius: 16px;">
-                <p style="margin: 0 0 8px; color: #A96F58; font-size: 12px; font-weight: bold; letter-spacing: 2px;">BUPATARA CHIANGMAI</p>
+        <div style="margin: 0; padding: 32px 16px; background-color: #F3F7F6; font-family: Arial, sans-serif; color: #0F172A;">
+            <div style="max-width: 600px; margin: 0 auto; padding: 32px; background-color: #FFFFFF; border: 1px solid #D5E2DF; border-radius: 16px;">
+                <p style="margin: 0 0 8px; color: #0F766E; font-size: 12px; font-weight: bold; letter-spacing: 2px;">BUPATARA CHIANGMAI</p>
 
-                <h2 style="margin: 0 0 16px; color: #55443B;">${escapeHtml(title)}</h2>
+                <h2 style="margin: 0 0 16px; color: #0F172A;">${escapeHtml(title)}</h2>
 
                 <p>Dear ${escapeHtml(guestName)},</p>
 
                 <p>${escapeHtml(message)}</p>
 
-                <h3 style="margin: 28px 0 12px; color: #A96F58;">Booking Details</h3>
+                <h3 style="margin: 28px 0 12px; color: #0F766E;">Booking Details</h3>
 
                 <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Booking ID</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${escapeHtml(booking._id)}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Booking ID</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${escapeHtml(booking._id)}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Guest Name</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${escapeHtml(guestName)}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Guest Name</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${escapeHtml(guestName)}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Hotel</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${escapeHtml(hotelName)}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Hotel</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${escapeHtml(hotelName)}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Room</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${escapeHtml(roomName)}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Room</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${escapeHtml(roomName)}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Booking Date</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${escapeHtml(formatDateTime(booking.createdAt))}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Booking Date</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${escapeHtml(formatDateTime(booking.createdAt))}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Check-in</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${escapeHtml(formatDate(booking.checkInDate))}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Check-in</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${escapeHtml(formatDate(booking.checkInDate))}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Check-out</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${escapeHtml(formatDate(booking.checkOutDate))}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Check-out</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${escapeHtml(formatDate(booking.checkOutDate))}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Duration</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${nights} ${nights === 1 ? 'night' : 'nights'}</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Duration</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${nights} ${nights === 1 ? 'night' : 'nights'}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0;"><strong>Guests</strong></td>
-                        <td style="padding: 9px 0; border-bottom: 1px solid #E7DAD0; text-align: right;">${guests} (Adults: ${adults}, Children: ${children})</td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF;"><strong>Guests</strong></td>
+                        <td style="padding: 9px 0; border-bottom: 1px solid #D5E2DF; text-align: right;">${guests} (Adults: ${adults}, Children: ${children})</td>
                     </tr>
                     <tr>
-                        <td style="padding: 12px 0; color: #A96F58;"><strong>Booking Total</strong></td>
-                        <td style="padding: 12px 0; color: #A96F58; text-align: right;"><strong>${totalPrice} ${escapeHtml(currency)}</strong></td>
+                        <td style="padding: 12px 0; color: #0F766E;"><strong>Booking Total</strong></td>
+                        <td style="padding: 12px 0; color: #0F766E; text-align: right;"><strong>${totalPrice} ${escapeHtml(currency)}</strong></td>
                     </tr>
                     <tr>
-                        <td style="padding: 0 0 12px; color: #8C7A70;"><strong>Price per night</strong></td>
-                        <td style="padding: 0 0 12px; color: #8C7A70; text-align: right;">${Number(pricePerNight || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${escapeHtml(currency)} / night</td>
+                        <td style="padding: 0 0 12px; color: #475569;"><strong>Price per night</strong></td>
+                        <td style="padding: 0 0 12px; color: #475569; text-align: right;">${Number(pricePerNight || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${escapeHtml(currency)} / night</td>
                     </tr>
                 </table>
 
-                <p style="margin: 28px 0 0; font-size: 13px; color: #8C7A70;">${escapeHtml(footer)}</p>
+                <p style="margin: 28px 0 0; font-size: 13px; color: #475569;">${escapeHtml(footer)}</p>
 
                 <p style="margin: 16px 0 0;">Best regards,<br />Bupatara Chiangmai</p>
             </div>
@@ -220,9 +220,30 @@ export const checkAvailabilityAPI = async (req, res) => {
     }
 };
 
+const getAllowedUserIds = (req) => {
+    const ids = [req.user?._id].filter(Boolean);
+    const headerGuestId = String(req.headers['x-guest-id'] || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    if (headerGuestId && !ids.includes(headerGuestId)) {
+        ids.push(headerGuestId.startsWith('guest') ? headerGuestId : `guest_${headerGuestId}`);
+    }
+    return ids;
+};
+
 export const createBooking = async (req, res) => {
     try {
-        const { room, checkInDate, checkOutDate, guests, adults, children, paymentMethod, specialRequests } = req.body;
+        const {
+            room,
+            checkInDate,
+            checkOutDate,
+            guests,
+            adults,
+            children,
+            paymentMethod,
+            specialRequests,
+            guestName,
+            guestEmail,
+            guestPhone,
+        } = req.body;
         const adultCount = adults === undefined ? Number(guests) : Number(adults);
         const childrenCount = children === undefined ? 0 : Number(children);
 
@@ -258,11 +279,18 @@ export const createBooking = async (req, res) => {
         const nights = Math.ceil((range.checkOut.getTime() - range.checkIn.getTime()) / (1000 * 60 * 60 * 24));
         const totalPrice = Number(roomData.pricePerNight) * nights;
 
+        const userEmail = req.user?.email && !req.user.email.endsWith('@guest.local') ? req.user.email : '';
+        const resolvedGuestName = String(guestName || '').trim() || req.user?.username || userEmail || 'Guest';
+        const resolvedGuestEmail = String(guestEmail || '').trim() || userEmail;
+        const resolvedGuestPhone = String(guestPhone || '').trim();
+
         const booking = await Booking.create({
             user: req.user._id,
             room,
             hotel: roomData.hotel._id,
-            guestName: req.user.username || req.user.email || 'Guest',
+            guestName: resolvedGuestName,
+            guestEmail: resolvedGuestEmail,
+            guestPhone: resolvedGuestPhone,
             roomName: roomData.roomType || 'Room',
             hotelName: roomData.hotel.name || 'Bupatara Chiangmai',
             guests: totalGuests,
@@ -277,14 +305,14 @@ export const createBooking = async (req, res) => {
         });
 
         // Only attempt email when SMTP credentials exist; never block booking response
-        if (hasSmtpConfig() && req.user.email) {
+        if (hasSmtpConfig() && resolvedGuestEmail) {
             const mailOptions = {
                 from: process.env.SENDER_EMAIL,
-                to: req.user.email,
+                to: resolvedGuestEmail,
                 subject: 'Hotel Booking Confirmation - Bupatara Chiangmai',
                 html: createBookingEmailHtml({
                     booking,
-                    guestName: req.user.username || 'Guest',
+                    guestName: resolvedGuestName,
                     hotelName: roomData.hotel.name,
                     roomName: roomData.roomType || 'Room',
                     pricePerNight: roomData.pricePerNight,
@@ -305,6 +333,7 @@ export const createBooking = async (req, res) => {
             success: true,
             message: 'Booking created successfully',
             bookingId: booking._id,
+            guestId: req.isGuest ? req.guestId : undefined,
             booking: populatedBooking,
         });
     } catch (error) {
@@ -315,7 +344,8 @@ export const createBooking = async (req, res) => {
 
 export const getUserBookings = async (req, res) => {
     try {
-        const bookings = await Booking.find({ user: req.user._id })
+        const allowedUserIds = getAllowedUserIds(req);
+        const bookings = await Booking.find({ user: { $in: allowedUserIds } })
             .populate('room hotel')
             .sort({ createdAt: -1 });
 
@@ -459,9 +489,10 @@ export const cancelBooking = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Booking ID is required' });
         }
 
+        const allowedUserIds = getAllowedUserIds(req);
         const booking = await Booking.findOne({
             _id: bookingId,
-            user: req.user._id,
+            user: { $in: allowedUserIds },
         }).populate('room hotel');
 
         if (!booking) {
@@ -474,15 +505,16 @@ export const cancelBooking = async (req, res) => {
 
         const roomData = booking.room;
         const hotelData = booking.hotel || roomData?.hotel;
+        const recipientEmail = booking.guestEmail || (req.user?.email && !req.user.email.endsWith('@guest.local') ? req.user.email : '');
 
-        if (hasSmtpConfig() && req.user.email) {
+        if (hasSmtpConfig() && recipientEmail) {
             transporter.sendMail({
                 from: process.env.SENDER_EMAIL,
-                to: req.user.email,
+                to: recipientEmail,
                 subject: 'Booking Cancellation Confirmation',
                 html: createBookingEmailHtml({
                     booking,
-                    guestName: req.user.username || 'Guest',
+                    guestName: booking.guestName || req.user?.username || 'Guest',
                     hotelName: hotelData?.name || booking.hotelName || 'Bupatara Chiangmai',
                     roomName: roomData?.roomType || booking.roomName || 'Room',
                     pricePerNight: roomData?.pricePerNight || 0,
@@ -518,10 +550,11 @@ export const stripePayment = async (req, res) => {
         }
 
         const { bookingId } = req.body;
+        const allowedUserIds = getAllowedUserIds(req);
 
         const booking = await Booking.findOne({
             _id: bookingId,
-            user: req.user._id,
+            user: { $in: allowedUserIds },
         });
 
         if (!booking) {
@@ -581,8 +614,8 @@ export const stripePayment = async (req, res) => {
             locale: 'en',
             branding_settings: {
                 display_name: roomData.hotel.name || 'Bupatara Chiangmai',
-                background_color: '#FAF7F2',
-                button_color: '#A96F58',
+                background_color: '#F3F7F6',
+                button_color: '#0F766E',
                 border_style: 'rounded',
                 font_family: 'zen_maru_gothic',
             },

@@ -1,12 +1,34 @@
 import mongoose from 'mongoose';
 
+let cachedPromise = null;
+
+const buildMongoUri = (rawUri = '') => {
+    const trimmed = String(rawUri).trim();
+    if (!trimmed) return trimmed;
+    const [base, query] = trimmed.split('?');
+    // Only append default db name if no db name is present in the URI path
+    const hasDbName = /^mongodb(\+srv)?:\/\/[^/]+\/[^/]+/.test(base);
+    if (hasDbName) return trimmed;
+    const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+    return `${normalizedBase}/MERN_Hotel-Management-System${query ? `?${query}` : ''}`;
+};
+
 const connectDB = async () => {
-    try {
-        mongoose.connection.on('connected', () => console.log('Database Connected'));
-        await mongoose.connect(`${process.env.MONGODB_URI}/MERN_Hotel-Management-System`)
-    } catch (error) {
-        console.log(error.message);
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection;
     }
-}
+
+    if (!cachedPromise) {
+        mongoose.connection.on('connected', () => console.log('Database Connected'));
+        cachedPromise = mongoose.connect(buildMongoUri(process.env.MONGODB_URI))
+            .catch((error) => {
+                cachedPromise = null;
+                console.error('Database connection error:', error.message);
+                throw error;
+            });
+    }
+
+    return cachedPromise;
+};
 
 export default connectDB;

@@ -23,6 +23,15 @@ const uploadRoomImages = async (files = [], req) => {
         );
     }
 
+    if (process.env.VERCEL) {
+        return files.map((file) => {
+            const data = fs.readFileSync(file.path);
+            const mimeType = file.mimetype || 'image/jpeg';
+            try { fs.unlinkSync(file.path); } catch { /* ignore temp cleanup failure */ }
+            return `data:${mimeType};base64,${data.toString('base64')}`;
+        });
+    }
+
     // Local fallback when Cloudinary env vars are not configured
     const uploadsDir = path.resolve('uploads');
     if (!fs.existsSync(uploadsDir)) {

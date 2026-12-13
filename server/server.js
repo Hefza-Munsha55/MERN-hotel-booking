@@ -13,7 +13,7 @@ import bookingRouter from './routes/bookingRoutes.js';
 import reportRouter from './routes/reportRoutes.js';
 import { stripeWebhooks } from './controllers/stripeWebhooks.js';
 
-connectDB();
+connectDB().catch((err) => console.error('Initial DB connection failed:', err.message));
 connectCloudinary();
 
 const app = express();
@@ -26,8 +26,21 @@ app.use(cors());
 app.use(express.json());
 app.use(clerkMiddleware());
 
-// Serve locally uploaded images when Cloudinary is not configured
-app.use('/uploads', express.static(path.resolve('uploads')));
+// Ensure MongoDB is connected on serverless cold starts
+app.use(async (req, res, next) => {
+    if (req.path === '/') return next();
+    try {
+        await connectDB();
+        return next();
+    } catch {
+        return res.status(503).json({ success: false, message: 'Database connection unavailable' });
+    }
+});
+
+// Serve locally uploaded images when running outside Vercel
+if (!process.env.VERCEL) {
+    app.use('/uploads', express.static(path.resolve('uploads')));
+}
 
 // API to listen to Clerk Webhooks
 app.use('/api/clerk', clerkWebhooks);
@@ -41,4 +54,8 @@ app.use('/api/reports', reportRouter);
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+}
+
+export default app;

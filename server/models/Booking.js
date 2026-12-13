@@ -5,8 +5,10 @@ const bookingSchema = new mongoose.Schema({
     room: { type: String, ref: 'Room', required: true },
     hotel: { type: String, ref: 'Hotel', required: true },
 
-        // Readable names for MongoDB and spreadsheet exports
+    // Readable names for MongoDB and spreadsheet exports
     guestName: { type: String, trim: true },
+    guestEmail: { type: String, trim: true, default: '' },
+    guestPhone: { type: String, trim: true, default: '' },
     roomName: { type: String, trim: true },
     hotelName: { type: String, trim: true },
 

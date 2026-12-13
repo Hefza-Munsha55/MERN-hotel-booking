@@ -6,7 +6,7 @@ import { useAppContext } from '../context/AppContext'
 import { CalendarCheck, Moon, Sun } from 'lucide-react'
 
 // My Booking icon for Hotel Owner
-const BookIcon = () => <CalendarCheck size = {16} strokeWidth = {2} className = 'text-[#D97745]' />
+const BookIcon = () => <CalendarCheck size = {16} strokeWidth = {2} className = 'text-[#0F766E]' />
 
 // Theme toggle button (UI only)
 const ThemeToggle = ({ isDarkMode, onToggle }) => (
@@ -16,9 +16,9 @@ const ThemeToggle = ({ isDarkMode, onToggle }) => (
         aria-label = { isDarkMode ? 'Switch to light theme' : 'Switch to dark theme' }
         aria-pressed = { isDarkMode }
         title = { isDarkMode ? 'Light Theme' : 'Dark Theme' }
-        className = {`flex h-9 w-16 items-center rounded-full border p-1 transition-colors ${ isDarkMode ? 'border-gray-700 bg-gray-800' : 'border-gray-400 bg-gray-100'}`}
+        className = {`flex h-9 w-16 items-center rounded-full border p-1 transition-colors ${ isDarkMode ? 'border-[#2D454B] bg-[#18292D]' : 'border-[#CBD5E1] bg-[#E8F0EE]'}`}
     >
-        <span className = {`flex h-7 w-7 items-center justify-center rounded-full transition-all ${ isDarkMode ? 'translate-x-7 bg-gray-900 text-yellow-300' : 'translate-x-0 bg-white text-amber-500 shadow-sm'}`}>
+        <span className = {`flex h-7 w-7 items-center justify-center rounded-full transition-all ${ isDarkMode ? 'translate-x-7 bg-[#0F766E] text-amber-300' : 'translate-x-0 bg-white text-amber-500 shadow-sm'}`}>
             { isDarkMode ? <Moon size = {15} /> : <Sun size = {15} />}
         </span>
     </button>
@@ -27,36 +27,36 @@ const ThemeToggle = ({ isDarkMode, onToggle }) => (
 // Clerk UserButton dropdown appearance
 const userButtonAppearance = {
     variables: {
-        colorPrimary: '#B96F4D',
-        colorForeground: '#51443D',
-        colorMutedForeground: '#918077',
-        colorBackground: '#FFFDFA',
-        colorBorder: '#E8DDD3',
-        colorNeutral: '#B8A397',
-        colorRing: '#C47755',
+        colorPrimary: '#0F766E',
+        colorForeground: '#0F172A',
+        colorMutedForeground: '#64748B',
+        colorBackground: '#FFFFFF',
+        colorBorder: '#D4E2DF',
+        colorNeutral: '#94A3B8',
+        colorRing: '#0D9488',
         fontFamily: "'Mali', cursive",
         fontFamilyButtons: "'Mali', cursive",
         borderRadius: '14px',
     },
     elements: {
         userButtonTrigger: {
-            border: '2px solid #E8DDD3',
+            border: '2px solid #D4E2DF',
             borderRadius: '999px',
             padding: '2px',
-            boxShadow: '0 2px 8px rgba(81, 68, 61, 0.08)',
+            boxShadow: '0 2px 8px rgba(15, 118, 110, 0.08)',
         },
         userButtonPopoverCard: {
             minWidth: '260px',
-            backgroundColor: '#FFFDFA',
-            border: '1px solid #E8DDD3',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #D4E2DF',
             borderRadius: '18px',
-            boxShadow: '0 18px 45px rgba(81, 68, 61, 0.16)',
+            boxShadow: '0 18px 45px rgba(15, 23, 42, 0.16)',
             padding: '8px',
         },
         userButtonPopoverMain: { padding: '4px' },
         userButtonPopoverActions: { gap: '5px', padding: '4px' },
         userButtonPopoverActionButton: {
-            color: '#51443D',
+            color: '#0F172A',
             borderRadius: '12px',
             padding: '10px 12px',
             fontFamily: "'Mali', cursive",
@@ -64,17 +64,17 @@ const userButtonAppearance = {
             transition: 'background-color 150ms ease',
         },
         userButtonPopoverActionButton__manageAccount: {
-            backgroundColor: '#F8F1EB',
-            color: '#8F5946',
+            backgroundColor: '#E8F0EE',
+            color: '#0F766E',
         },
         userButtonPopoverActionButton__signOut: {
             backgroundColor: '#FFF4F2',
             color: '#C65C50',
         },
-        userButtonPopoverActionButtonIconBox: { color: '#A65F46' },
+        userButtonPopoverActionButtonIconBox: { color: '#0F766E' },
         userButtonPopoverActionButtonIconBox__signOut: { color: '#C65C50' },
         userButtonPopoverCustomItemButton: {
-            color: '#A65F46',
+            color: '#0F766E',
             borderRadius: '12px',
             padding: '10px 12px',
             fontFamily: "'Mali', cursive",
@@ -89,12 +89,12 @@ const userButtonAppearance = {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#D97745',
+            color: '#0F766E',
         },
         userButtonPopoverActionItemButtonIcon: {
             width: '16px',
             height: '16px',
-            color: '#D97745',
+            color: '#0F766E',
         },
         userButtonPopoverFooter: { display: 'none' },
     },
@@ -103,15 +103,15 @@ const userButtonAppearance = {
 // Clerk Manage Account appearance
 const userProfileAppearance = {
     variables: {
-        colorPrimary: '#B96F4D',
-        colorForeground: '#51443D',
-        colorMutedForeground: '#918077',
-        colorBackground: '#FFFDFA',
-        colorBorder: '#E8DDD3',
-        colorInput: '#FFFDFA',
-        colorInputForeground: '#51443D',
-        colorRing: '#C47755',
-        colorSuccess: '#668F70',
+        colorPrimary: '#0F766E',
+        colorForeground: '#0F172A',
+        colorMutedForeground: '#64748B',
+        colorBackground: '#FFFFFF',
+        colorBorder: '#D4E2DF',
+        colorInput: '#FFFFFF',
+        colorInputForeground: '#0F172A',
+        colorRing: '#0D9488',
+        colorSuccess: '#15803D',
         colorDanger: '#C65C50',
         fontFamily: "'Mali', cursive",
         fontFamilyButtons: "'Mali', cursive",
@@ -119,49 +119,49 @@ const userProfileAppearance = {
     },
     elements: {
         card: {
-            backgroundColor: '#FFFDFA',
-            border: '1px solid #E8DDD3',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #D4E2DF',
             borderRadius: '20px',
-            boxShadow: '0 20px 55px rgba(81, 68, 61, 0.15)',
+            boxShadow: '0 20px 55px rgba(15, 23, 42, 0.15)',
         },
         navbar: {
-            backgroundColor: '#FAF7F2',
-            borderRight: '1px solid #E8DDD3',
+            backgroundColor: '#F3F7F6',
+            borderRight: '1px solid #D4E2DF',
         },
         navbarButton: {
-            color: '#75665D',
+            color: '#475569',
             borderRadius: '12px',
             margin: '4px 8px',
             fontFamily: "'Mali', cursive",
         },
         navbarButton__active: {
-            backgroundColor: '#F2E5DC',
-            color: '#8F5946',
+            backgroundColor: '#DCF2EE',
+            color: '#0F766E',
         },
         profileSectionTitle: {
-            color: '#51443D',
+            color: '#0F172A',
             fontFamily: "'Mali', cursive",
         },
-        profileSectionContent: { color: '#75665D' },
+        profileSectionContent: { color: '#475569' },
         profileSectionPrimaryButton: {
-            backgroundColor: '#C47755',
+            backgroundColor: '#0F766E',
             color: '#FFFFFF',
             borderRadius: '12px',
         },
         formButtonPrimary: {
-            backgroundColor: '#C47755',
+            backgroundColor: '#0F766E',
             color: '#FFFFFF',
             borderRadius: '12px',
             fontFamily: "'Mali', cursive",
         },
         formFieldInput: {
-            backgroundColor: '#FFFDFA',
-            border: '1px solid #E8DDD3',
-            color: '#51443D',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #D4E2DF',
+            color: '#0F172A',
             borderRadius: '10px',
         },
         formFieldLabel: {
-            color: '#75665D',
+            color: '#475569',
             fontFamily: "'Mali', cursive",
         },
     },
@@ -223,10 +223,10 @@ const Navbar = () => {
                         key = { link.path }
                         to = { link.path }
                         aria-current = { isActive(link.path) ? 'page' : undefined }
-                        className = {`group flex flex-col gap-1 whitespace-nowrap text-sm transition-colors ${ isScrolled ? 'text-gray-700' : 'text-gray-800'} ${ isActive(link.path) ? 'font-semibold' : 'font-medium'}`}
+                        className = {`group flex flex-col gap-1 whitespace-nowrap text-sm transition-colors ${ isScrolled ? 'text-[#334155]' : 'text-[#0F172A]'} ${ isActive(link.path) ? 'font-semibold text-[#0F766E]' : 'font-medium'}`}
                     >
                         { link.name }
-                        <span className = {`h-0.5 rounded-full transition-all duration-300 ${ isActive(link.path) ? 'w-full bg-blue-600' : 'w-0 bg-blue-600 group-hover:w-full'}`} />
+                        <span className = {`h-0.5 rounded-full transition-all duration-300 ${ isActive(link.path) ? 'w-full bg-[#0F766E]' : 'w-0 bg-[#0F766E] group-hover:w-full'}`} />
                     </Link>
                 ))}
             </div>
@@ -235,33 +235,31 @@ const Navbar = () => {
             <div className = 'hidden shrink-0 items-center gap-3 md:flex lg:gap-4'>
                 { !isPaymentPage && <ThemeToggle isDarkMode = { isDarkMode } onToggle = { toggleTheme } /> }
 
-                <label className = 'flex items-center gap-1 text-sm text-gray-700' title = 'Choose language'>
+                <label className = 'flex items-center gap-1 text-sm text-[#334155]' title = 'Choose language'>
                     <span className = 'sr-only'>Choose language</span>
                     <select
                         value = { language }
                         onChange = {(event) => setLanguage(event.target.value)}
                         aria-label = 'Choose language'
-                        className = 'max-w-28 cursor-pointer rounded-lg border border-gray-400 bg-white px-2 py-2 text-sm text-gray-900 outline-none focus:border-blue-600'
+                        className = 'max-w-28 cursor-pointer rounded-lg border border-[#CBD5E1] bg-white px-2 py-2 text-sm text-[#0F172A] outline-none focus:border-[#0F766E]'
                     >
                         { languageOptions }
                     </select>
                 </label>
 
-                { user && (
-                    <button
-                        className = 'rounded-full border border-gray-500 bg-white px-4 py-2 text-sm font-medium text-gray-900 transition hover:border-blue-600 hover:text-blue-600'
-                        onClick = {() => navigate(isOwner ? '/owner' : '/my-bookings')}
-                    >
-                        { isOwner ? 'Dashboard' : 'My Booking' }
-                    </button>
-                )}
+                <button
+                    className = 'cursor-pointer rounded-full border border-[#0F766E]/35 bg-[#DCF2EE]/70 px-4 py-2 text-sm font-medium text-[#0F766E] transition hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white'
+                    onClick = {() => navigate(isOwner ? '/owner' : '/my-bookings')}
+                >
+                    { isOwner ? 'Dashboard' : 'My Bookings' }
+                </button>
 
                 <button
                     type = 'button'
                     onClick = { () => setIsSearchModalOpen(true) }
                     aria-label = 'Quick search (Ctrl+K)'
                     title = 'Quick search (Ctrl+K)'
-                    className = 'flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white/80 transition hover:border-[#A96F58]'
+                    className = 'flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#CBD5E1] bg-white/85 transition hover:border-[#0F766E]'
                 >
                     <img src = { assets.searchIcon } alt = '' aria-hidden = 'true' className = 'h-5 w-5 brightness-0 opacity-85' />
                 </button>
@@ -275,7 +273,7 @@ const Navbar = () => {
                         </UserButton.MenuItems>
                     </UserButton>
                 ) : (
-                    <button onClick = { openSignIn } className = 'rounded-full bg-black px-5 py-2.5 text-sm text-white transition hover:bg-gray-800'>
+                    <button onClick = { openSignIn } className = 'cursor-pointer rounded-full bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#115E59]'>
                         Login
                     </button>
                 )}
@@ -305,12 +303,12 @@ const Navbar = () => {
             </div>
 
             {/* Mobile navigation */}
-            <div className = {`fixed inset-0 z-40 flex h-screen flex-col items-center justify-center gap-7 bg-white px-6 text-gray-800 transition-all duration-300 md:hidden ${ isMenuOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none -translate-x-full opacity-0'}`}>
+            <div className = {`fixed inset-0 z-40 flex h-screen flex-col items-center justify-center gap-7 bg-white px-6 text-[#0F172A] transition-all duration-300 md:hidden ${ isMenuOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none -translate-x-full opacity-0'}`}>
                 <button
                     type = 'button'
                     onClick = {() => setIsMenuOpen(false)}
                     aria-label = 'Close navigation menu'
-                    className = 'absolute right-5 top-5 rounded-full border border-gray-200 px-4 py-2 text-sm'
+                    className = 'absolute right-5 top-5 rounded-full border border-[#CBD5E1] px-4 py-2 text-sm'
                 >
                     Close
                 </button>
@@ -321,44 +319,42 @@ const Navbar = () => {
                         to = { link.path }
                         onClick = {() => setIsMenuOpen(false)}
                         aria-current = { isActive(link.path) ? 'page' : undefined }
-                        className = {`text-lg transition-colors ${ isActive(link.path) ? 'font-semibold text-blue-600' : 'text-gray-800'}`}
+                        className = {`text-lg transition-colors ${ isActive(link.path) ? 'font-semibold text-[#0F766E]' : 'text-[#0F172A]'}`}
                     >
                         { link.name }
                     </Link>
                 ))}
 
                 { !isPaymentPage && (
-                    <div className = 'flex items-center gap-3 text-sm font-medium text-gray-900'>
+                    <div className = 'flex items-center gap-3 text-sm font-medium text-[#0F172A]'>
                         <span>Theme</span>
                         <ThemeToggle isDarkMode = { isDarkMode } onToggle = { toggleTheme } />
                     </div>
                 )}
 
-                <label className = 'flex items-center gap-2 text-sm font-medium text-gray-900' title = 'Choose language'>
+                <label className = 'flex items-center gap-2 text-sm font-medium text-[#0F172A]' title = 'Choose language'>
                     <span>Language</span>
                     <select
                         value = { language }
                         onChange = {(event) => setLanguage(event.target.value)}
                         aria-label = 'Choose language'
-                        className = 'rounded-lg border border-gray-400 bg-white px-3 py-2 text-gray-900 outline-none focus:border-blue-600'
+                        className = 'rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-[#0F172A] outline-none focus:border-[#0F766E]'
                     >
                         { languageOptions }
                     </select>
                 </label>
 
-                { user && (
-                    <button
-                        className = 'rounded-full border border-gray-500 bg-white px-5 py-2 text-sm font-medium text-gray-900 transition hover:border-blue-600 hover:text-blue-600'
-                        onClick = {() => { setIsMenuOpen(false); navigate(isOwner ? '/owner' : '/my-bookings') }}
->
-                        { isOwner ? 'Dashboard' : 'My Booking' }
-                    </button>
-                )}
+                <button
+                    className = 'rounded-full border border-[#0F766E] bg-[#DCF2EE] px-5 py-2 text-sm font-medium text-[#0F766E] transition hover:bg-[#0F766E] hover:text-white'
+                    onClick = {() => { setIsMenuOpen(false); navigate(isOwner ? '/owner' : '/my-bookings') }}
+                >
+                    { isOwner ? 'Dashboard' : 'My Bookings' }
+                </button>
 
                 { !user && (
                     <button
                         onClick = {() => { setIsMenuOpen(false); openSignIn() }}
-                        className = 'rounded-full bg-black px-8 py-2.5 text-white'
+                        className = 'rounded-full bg-[#0F766E] px-8 py-2.5 font-semibold text-white'
                     >
                         Login
                     </button>

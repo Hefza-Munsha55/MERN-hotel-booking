@@ -18,14 +18,14 @@ const NewsLetter = () => {
     }
 
     return (
-        <section className = 'bg-white px-4 py-12 md:px-8 md:py-16'>
-            <div className = 'mx-auto my-8 flex w-full max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-gray-900 px-5 py-12 text-white shadow-xl shadow-gray-900/10 md:py-16 md:px-10'>
+        <section className = 'bg-[#F3F7F6] px-4 py-12 md:px-8 md:py-16'>
+            <div className = 'mx-auto my-8 flex w-full max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B2528] via-[#0F3C3D] to-[#0F766E] px-5 py-12 text-white shadow-xl shadow-[#0F766E]/15 md:py-16 md:px-10'>
 
-                <div className = 'mb-5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.15em] text-white/80'>
+                <div className = 'mb-5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.15em] text-teal-100'>
                     STAY CONNECTED
                 </div>
 
-                <div className = 'w-full'>
+                <div className = 'w-full [&_p]:!text-teal-100/80'>
                     <Title title = 'Subscribe to Our Newsletter' subTitle = "Receive occasional updates about Chiang Mai travel ideas, nearby attractions, and booking announcements for Bupatara Chiangmai." />
                 </div>
 
@@ -34,20 +34,20 @@ const NewsLetter = () => {
                         type = 'email'
                         value = { email }
                         onChange = { (e) => setEmail(e.target.value) }
-                        className = 'w-full min-w-0 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm text-white outline-none transition placeholder:text-gray-400 focus:border-white/50 focus:bg-white/15'
+                        className = 'w-full min-w-0 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm text-white outline-none transition placeholder:text-teal-100/60 focus:border-white/60 focus:bg-white/15'
                         placeholder = 'Enter your email'
                     />
 
                     <button
                         type = 'submit'
-                        className = 'group flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-black px-7 py-3 text-sm font-semibold text-white transition-all hover:bg-gray-800 active:scale-95 sm:w-auto'
+                        className = 'group flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-7 py-3 text-sm font-semibold text-[#0F172A] transition-all hover:bg-[#D97706] hover:text-white active:scale-95 sm:w-auto'
                     >
                         Subscribe
-                        <img src = { assets.arrowIcon } alt = 'arrow-icon' className = 'w-3.5 invert transition-all group-hover:translate-x-1' />
+                        <img src = { assets.arrowIcon } alt = 'arrow-icon' className = 'w-3.5 transition-all group-hover:translate-x-1' />
                     </button>
                 </form>
 
-                <p className = 'mt-6 text-center text-xs leading-6 text-gray-500'>
+                <p className = 'mt-6 text-center text-xs leading-6 text-teal-100/70'>
                     By subscribing, you agree to our Privacy Policy and consent to receive updates.
                 </p>
             </div>

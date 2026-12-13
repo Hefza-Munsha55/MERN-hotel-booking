@@ -37,6 +37,21 @@ const getSavedFavorites = () => {
     }
 }
 
+const getOrCreateGuestId = () => {
+    const fallback = () => `guest_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
+    try {
+        const existing = localStorage.getItem('bupatara-guest-id')
+        if (existing && existing.length >= 6) return existing
+        const created = typeof crypto !== 'undefined' && crypto.randomUUID
+            ? `guest_${crypto.randomUUID()}`
+            : fallback()
+        localStorage.setItem('bupatara-guest-id', created)
+        return created
+    } catch {
+        return fallback()
+    }
+}
+
 export const AppProvider = ({ children }) => {
     const currency = '฿'
     const navigate = useNavigate()
@@ -53,6 +68,13 @@ export const AppProvider = ({ children }) => {
     const [ isDarkMode, setIsDarkMode ] = useState(getSavedTheme)
     const [ favoriteRoomIds, setFavoriteRoomIds ] = useState(getSavedFavorites)
     const [ isSearchModalOpen, setIsSearchModalOpen ] = useState(false)
+    const [ guestId ] = useState(getOrCreateGuestId)
+
+    useEffect(() => {
+        if (guestId) {
+            axios.defaults.headers.common['x-guest-id'] = guestId
+        }
+    }, [ guestId ])
 
     const setLanguage = useCallback((nextLanguage) => {
         const normalizedLanguage = String(nextLanguage || '').toLowerCase()
@@ -203,6 +225,7 @@ export const AppProvider = ({ children }) => {
         toggleFavorite,
         isSearchModalOpen,
         setIsSearchModalOpen,
+        guestId,
     }
 
     return (

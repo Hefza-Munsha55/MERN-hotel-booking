@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import connectDB from './configs/db.js';
 import Hotel from './models/Hotel.js';
 import Room from './models/Room.js';
 import User from './models/User.js';
@@ -8,7 +9,7 @@ dotenv.config();
 
 const seed = async () => {
   try {
-    await mongoose.connect(`${process.env.MONGODB_URI}/MERN_Hotel-Management-System`);
+    await connectDB();
     console.log('DB Connected for seeding');
 
     const ownerId = 'test-owner-123';
@@ -145,6 +146,42 @@ const seed = async () => {
           'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80',
           'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1000&q=80',
           'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1000&q=80',
+        ],
+        isAvailable: true,
+      },
+      {
+        hotel: hotel._id,
+        hotelName: hotel.name,
+        roomType: 'Boutique Studio Loft',
+        pricePerNight: 2750,
+        maxGuests: 2,
+        sizeSqm: 36,
+        bedType: 'King Bed',
+        discountPercent: 15,
+        description: 'Airy corner studio with artisan woodwork, work-friendly lounge nook, rainfall shower, and curated local tea bar.',
+        amenities: ['Free Wi-Fi', 'Free Breakfast', 'Air Conditioning', 'TV', 'Private Bathroom', 'Room Service', 'Furniture Included'],
+        images: [
+          'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1000&q=80',
+          'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1000&q=80',
+          'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=1000&q=80',
+        ],
+        isAvailable: true,
+      },
+      {
+        hotel: hotel._id,
+        hotelName: hotel.name,
+        roomType: 'Royal Emerald Pavilion Suite',
+        pricePerNight: 5600,
+        maxGuests: 4,
+        sizeSqm: 68,
+        bedType: '1 King + 1 Queen Bed',
+        discountPercent: 18,
+        description: 'Signature garden-level pavilion featuring private veranda seating, deep soaking tub, and direct emerald courtyard access.',
+        amenities: ['Free Wi-Fi', 'Free Breakfast', 'Room Service', 'Pool Access', 'Garden', 'Mountain View', 'Parking', 'Private Bathroom'],
+        images: [
+          'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=1000&q=80',
+          'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=1000&q=80',
+          'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1000&q=80',
         ],
         isAvailable: true,
       },

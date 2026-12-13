@@ -407,7 +407,7 @@ const Gallery = () => {
     }, [ activeImage, activeImageIndex, filteredImages ])
 
     return (
-        <main data-bupatara-visuals = 'v2' className = 'min-h-[70vh] bg-[#FAF7F2] text-[#51443D]'>
+        <main data-bupatara-visuals = 'v2' className = 'min-h-[70vh] bg-[#F3F7F6] text-[#0F172A]'>
 
             {/* ------ Page Heading ------ */}
             <section className = 'px-6 pb-8 pt-32 md:px-16 md:pb-10 md:pt-40 lg:px-24 xl:px-32'>
@@ -415,16 +415,16 @@ const Gallery = () => {
 
                     <div className = 'mt-3 flex flex-col gap-3 md:flex-row md:items-end md:justify-between'>
                         <div>
-                            <h1 className = 'font-mali text-4xl text-[#51443D] md:text-5xl lg:text-6xl'>
+                            <h1 className = 'font-mali text-4xl text-[#0F172A] md:text-5xl lg:text-6xl'>
                                 Gallery
                             </h1>
 
-                            <p className = 'mt-3 max-w-2xl text-base leading-7 text-[#918077] md:text-lg'>
+                            <p className = 'mt-3 max-w-2xl text-base leading-7 text-[#475569] md:text-lg'>
                                 A closer look at Bupatara and the places around Chiang Mai.
                             </p>
                         </div>
 
-                        <div className = 'flex items-center gap-2 text-sm text-[#A18473]'>
+                        <div className = 'flex items-center gap-2 text-sm text-[#0F766E]'>
                             <Camera size = {17} />
                             <span>{ filteredImages.length } photos</span>
                         </div>
@@ -449,8 +449,8 @@ const Gallery = () => {
                                 aria-pressed = { activeCategory === category }
                                 className = {`shrink-0 rounded-full border px-5 py-2.5 text-sm font-medium transition ${
                                     activeCategory === category
-                                        ? 'border-[#A96F58] bg-[#A96F58] text-white shadow-md shadow-[#A96F58]/15'
-                                        : 'border-[#E7DAD0] bg-[#FFFDFA] text-[#75665D] hover:border-[#C47755] hover:text-[#A65F46]'
+                                        ? 'border-[#0F766E] bg-[#0F766E] text-white shadow-md shadow-[#0F766E]/15'
+                                        : 'border-[#D4E2DF] bg-white text-[#475569] hover:border-[#0F766E] hover:text-[#0F766E]'
                                 }`}
                             >
                                 { category }
@@ -466,7 +466,7 @@ const Gallery = () => {
                                 type = 'button'
                                 onClick = {() => setActiveImageId(image.id)}
                                 aria-label = {`View ${image.title}`}
-                                className = {`group relative overflow-hidden rounded-[22px] border border-[#B8C2CC] bg-[#E9DDD3] text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#8795A3] hover:shadow-xl hover:shadow-[#725747]/15 focus:outline-none focus:ring-4 focus:ring-[#B8C2CC]/30 ${
+                                className = {`group relative overflow-hidden rounded-[22px] border border-[#CBD5E1] bg-[#E8F0EE] text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#0F766E] hover:shadow-xl hover:shadow-[#0F766E]/15 focus:outline-none focus:ring-4 focus:ring-[#0F766E]/25 ${
                                     index === 0 ? 'sm:col-span-2 lg:row-span-2' : ''
                                 }`}
                             >
@@ -479,9 +479,9 @@ const Gallery = () => {
                                     className = 'h-full w-full object-cover transition duration-700 group-hover:scale-105'
                                 />
 
-                                <div className = 'absolute inset-0 bg-gradient-to-t from-[#251B16]/80 via-[#251B16]/5 to-transparent opacity-90 transition group-hover:opacity-100' />
+                                <div className = 'absolute inset-0 bg-gradient-to-t from-[#0B1F22]/80 via-[#0B1F22]/5 to-transparent opacity-90 transition group-hover:opacity-100' />
 
-                                <span className = 'absolute left-4 top-4 rounded-full border border-white/50 bg-[#FFFDFA]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A65F46] backdrop-blur'>
+                                <span className = 'absolute left-4 top-4 rounded-full border border-white/50 bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0F766E] backdrop-blur'>
                                     { image.category }
                                 </span>
 
