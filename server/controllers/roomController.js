@@ -51,11 +51,7 @@ const uploadRoomImages = async (files = [], req) => {
 
 const findOwnerHotel = async (req) => {
     const ownerId = req.authUserId || req.user?._id;
-    let hotel = await Hotel.findOne({ owner: ownerId });
-    if (!hotel && req.user?.role === 'hotelOwner') {
-        hotel = await Hotel.findOne();
-    }
-    return hotel;
+    return Hotel.findOne({ owner: ownerId });
 };
 
 // API to create a new room for a hotel

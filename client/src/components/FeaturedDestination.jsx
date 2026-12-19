@@ -18,7 +18,7 @@ const FeaturedDestination = () => {
                 </div>
 
                 <div className = '[&_h1]:!text-[#0F172A] [&_h2]:!text-[#0F172A] [&_p]:!text-[#475569]'>
-                    <Title title = 'Our Recommended Rooms' subTitle = 'Explore our top-rated rooms and book instantly without login' />
+                    <Title title = 'Our Recommended Rooms' subTitle = 'Explore our top-rated rooms and sign in to reserve your stay' />
                 </div>
 
                 <div className = 'mt-10 grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4'>

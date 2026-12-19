@@ -1,6 +1,6 @@
 import express from 'express';
 import upload from '../middleware/uploadMiddleware.js';
-import { protect } from '../middleware/authMiddleware.js';
+import { protect, requireRole } from '../middleware/authMiddleware.js';
 import {
     createRoom,
     deleteRoom,
@@ -14,14 +14,14 @@ import {
 
 const roomRouter = express.Router();
 
-roomRouter.post('/', protect, upload.array('images', 4), createRoom);
+roomRouter.post('/', protect, requireRole('hotelOwner', 'admin'), upload.array('images', 4), createRoom);
 roomRouter.get('/', getRooms);
-roomRouter.get('/owner', protect, getOwnerRooms);
+roomRouter.get('/owner', protect, requireRole('hotelOwner', 'admin'), getOwnerRooms);
 roomRouter.get('/:roomId', getRoomById);
-roomRouter.post('/toggle-availability', protect, toggleRoomAvailability);
+roomRouter.post('/toggle-availability', protect, requireRole('hotelOwner', 'admin'), toggleRoomAvailability);
 
-roomRouter.put('/:roomId', protect, upload.array('images', 4), updateRoom);
-roomRouter.get('/:roomId/booking-impact', protect, getRoomBookingImpact);
-roomRouter.delete('/:roomId', protect, deleteRoom);
+roomRouter.put('/:roomId', protect, requireRole('hotelOwner', 'admin'), upload.array('images', 4), updateRoom);
+roomRouter.get('/:roomId/booking-impact', protect, requireRole('hotelOwner', 'admin'), getRoomBookingImpact);
+roomRouter.delete('/:roomId', protect, requireRole('hotelOwner', 'admin'), deleteRoom);
 
 export default roomRouter;

@@ -1,7 +1,6 @@
 import axios from 'axios'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useUser, useAuth } from '@clerk/clerk-react'
 import { toast } from 'react-hot-toast'
 
 axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL || ''
@@ -37,26 +36,15 @@ const getSavedFavorites = () => {
     }
 }
 
-const getOrCreateGuestId = () => {
-    const fallback = () => `guest_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
-    try {
-        const existing = localStorage.getItem('bupatara-guest-id')
-        if (existing && existing.length >= 6) return existing
-        const created = typeof crypto !== 'undefined' && crypto.randomUUID
-            ? `guest_${crypto.randomUUID()}`
-            : fallback()
-        localStorage.setItem('bupatara-guest-id', created)
-        return created
-    } catch {
-        return fallback()
-    }
-}
-
 export const AppProvider = ({ children }) => {
     const currency = '฿'
     const navigate = useNavigate()
-    const { isLoaded, user } = useUser()
-    const { getToken } = useAuth()
+    const [ token, setToken ] = useState(() => localStorage.getItem('bupatara-token') || '')
+    const [ user, setUser ] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('bupatara-user') || 'null') } catch { return null }
+    })
+    const isLoaded = true
+    const getToken = useCallback(async () => token || null, [ token ])
 
     const [ isOwner, setIsOwner ] = useState(false)
     const [ isOwnerChecked, setIsOwnerChecked ] = useState(false)
@@ -68,13 +56,28 @@ export const AppProvider = ({ children }) => {
     const [ isDarkMode, setIsDarkMode ] = useState(getSavedTheme)
     const [ favoriteRoomIds, setFavoriteRoomIds ] = useState(getSavedFavorites)
     const [ isSearchModalOpen, setIsSearchModalOpen ] = useState(false)
-    const [ guestId ] = useState(getOrCreateGuestId)
+
+    const login = useCallback((authData) => {
+        localStorage.setItem('bupatara-token', authData.token)
+        localStorage.setItem('bupatara-user', JSON.stringify(authData.user))
+        setToken(authData.token)
+        setUser(authData.user)
+        setIsOwner(authData.user.role === 'hotelOwner')
+        setIsOwnerChecked(true)
+    }, [])
+
+    const logout = useCallback(() => {
+        localStorage.removeItem('bupatara-token')
+        localStorage.removeItem('bupatara-user')
+        setToken('')
+        setUser(null)
+        setIsOwner(false)
+    }, [])
 
     useEffect(() => {
-        if (guestId) {
-            axios.defaults.headers.common['x-guest-id'] = guestId
-        }
-    }, [ guestId ])
+        if (token) axios.defaults.headers.common.Authorization = `Bearer ${token}`
+        else delete axios.defaults.headers.common.Authorization
+    }, [ token ])
 
     const setLanguage = useCallback((nextLanguage) => {
         const normalizedLanguage = String(nextLanguage || '').toLowerCase()
@@ -149,7 +152,7 @@ export const AppProvider = ({ children }) => {
         const fetchUser = async () => {
             setIsOwnerChecked(false)
 
-            if (!user) {
+            if (!user || !token) {
                 setIsOwner(false)
                 setSearchedCities([])
                 setIsOwnerChecked(true)
@@ -157,14 +160,6 @@ export const AppProvider = ({ children }) => {
             }
 
             try {
-                const token = await getToken()
-
-                if (!token) {
-                    setIsOwner(false)
-                    setIsOwnerChecked(true)
-                    return
-                }
-
                 const { data } = await axios.get('/api/user', {
                     headers: { Authorization: `Bearer ${token}` }
                 })
@@ -172,7 +167,7 @@ export const AppProvider = ({ children }) => {
                 if (cancelled) return
 
                 if (data.success) {
-                    setIsOwner(data.role === 'hotelOwner')
+                    setIsOwner(['hotelOwner', 'admin'].includes(data.role))
                     setSearchedCities(data.recentSearchedCities || [])
                 } else {
                     setIsOwner(false)
@@ -192,7 +187,7 @@ export const AppProvider = ({ children }) => {
         return () => {
             cancelled = true
         }
-    }, [ isLoaded, user, getToken ])
+    }, [ isLoaded, user, token ])
 
     useEffect(() => {
         fetchRooms()
@@ -202,6 +197,8 @@ export const AppProvider = ({ children }) => {
         currency,
         navigate,
         user,
+        login,
+        logout,
         isLoaded,
         getToken,
         isOwner,
@@ -225,7 +222,6 @@ export const AppProvider = ({ children }) => {
         toggleFavorite,
         isSearchModalOpen,
         setIsSearchModalOpen,
-        guestId,
     }
 
     return (

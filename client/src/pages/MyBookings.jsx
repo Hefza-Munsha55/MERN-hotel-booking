@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useClerk } from '@clerk/clerk-react'
 import {
     CalendarDays, CheckCircle2, CreditCard, MapPin, Moon,
     Printer, QrCode, RefreshCw, Sparkles, Ticket, Trash2, Users, X, BedDouble
@@ -20,9 +19,7 @@ const dateLocales = {
 const MyBookings = () => {
     const [ searchParams ] = useSearchParams()
     const highlightedBookingId = searchParams.get('booked') || ''
-    const { openSignIn } = useClerk()
-
-    const { axios, getToken, user, guestId, isLoaded, currency, language, navigate } = useAppContext()
+    const { axios, getToken, user, isLoaded, currency, language, navigate } = useAppContext()
 
     const [ bookings, setBookings ] = useState([])
     const [ loading, setLoading ] = useState(true)
@@ -52,18 +49,10 @@ const MyBookings = () => {
     const fetchUserBookings = useCallback(async () => {
         try {
             setLoading(true)
-            const headers = { 'x-guest-id': guestId }
-
-            if (user) {
-                const token = await getToken()
-                if (token) {
-                    headers.Authorization = `Bearer ${ token }`
-                }
-            }
+            const headers = { Authorization: `Bearer ${await getToken()}` }
 
             const { data } = await axios.get('/api/bookings/user', {
                 headers,
-                params: { guestId },
             })
 
             if (data.success) {
@@ -76,26 +65,21 @@ const MyBookings = () => {
         } finally {
             setLoading(false)
         }
-    }, [ user, guestId, getToken, axios ])
+    }, [ getToken, axios ])
 
     useEffect(() => {
         if (!isLoaded) return
+        if (!user) { navigate('/login', { replace: true }); return }
         fetchUserBookings()
-    }, [ isLoaded, fetchUserBookings ])
+    }, [ isLoaded, user, fetchUserBookings, navigate ])
 
     const handlePayment = async (bookingId) => {
         try {
-            const headers = { 'x-guest-id': guestId }
-            if (user) {
-                const token = await getToken()
-                if (token) {
-                    headers.Authorization = `Bearer ${ token }`
-                }
-            }
+            const headers = { Authorization: `Bearer ${await getToken()}` }
 
             const { data } = await axios.post(
                 '/api/bookings/stripe-payment',
-                { bookingId, guestId },
+                { bookingId },
                 { headers }
             )
 
@@ -112,17 +96,10 @@ const MyBookings = () => {
     const handleCancelBooking = async (bookingId) => {
         try {
             setCancellingBookingId(bookingId)
-            const headers = { 'x-guest-id': guestId }
-            if (user) {
-                const token = await getToken()
-                if (token) {
-                    headers.Authorization = `Bearer ${ token }`
-                }
-            }
+            const headers = { Authorization: `Bearer ${await getToken()}` }
 
             const { data } = await axios.delete(`/api/bookings/${ bookingId }`, {
                 headers,
-                params: { guestId },
             })
 
             if (data.success) {
@@ -159,7 +136,7 @@ const MyBookings = () => {
         return bookings
     }, [ bookings, activeTab ])
 
-    if (!isLoaded) {
+    if (!isLoaded || !user) {
         return (
             <div className = 'flex min-h-screen items-center justify-center bg-[#F3F7F6]'>
                 <RefreshCw size = { 28 } className = 'animate-spin text-[#0F766E]' />
@@ -188,18 +165,6 @@ const MyBookings = () => {
                     </button>
                 </div>
 
-                { !user && (
-                    <div className = 'mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D4E2DF] bg-white px-5 py-3.5 text-xs text-[#475569] shadow-xs'>
-                        <span>Showing reservations booked on this device without login.</span>
-                        <button
-                            type = 'button'
-                            onClick = { () => openSignIn() }
-                            className = 'cursor-pointer font-semibold text-[#0F766E] underline underline-offset-2 hover:text-[#115E59]'
-                        >
-                            Sign in to sync account
-                        </button>
-                    </div>
-                )}
 
                 {/* New Booking Banner */}
                 { highlightedBookingId && (
@@ -491,7 +456,7 @@ const MyBookings = () => {
                                         BP-{ String(passBooking._id).slice(-8).toUpperCase() }
                                     </p>
                                     <p className = 'mt-1 text-xs text-[#0F766E]'>
-                                        Guest: { passBooking.guestName || user?.fullName || 'Valued Guest' }
+                                        Guest: { passBooking.guestName || user?.username || 'Valued Guest' }
                                     </p>
                                 </div>
                                 <div className = 'flex h-16 w-16 items-center justify-center rounded-xl border border-[#D4E2DF] bg-white text-[#0F172A]'>

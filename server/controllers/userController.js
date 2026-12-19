@@ -1,9 +1,7 @@
 // GET /api/user
 export const getUserData = async (req, res) => {
     try {
-        const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
-        const userEmail = req.user?.email?.trim().toLowerCase();
-        const role = ownerEmail && userEmail === ownerEmail ? 'hotelOwner' : (req.user?.role || 'user');
+        const role = req.user?.role || 'user';
         const recentSearchedCities = Array.isArray(req.user?.recentSearchedCities)
             ? req.user.recentSearchedCities
             : [];

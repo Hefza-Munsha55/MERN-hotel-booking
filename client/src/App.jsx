@@ -9,6 +9,7 @@ import Gallery from './pages/Gallery'
 import AllRooms from './pages/AllRooms'
 import RoomDetails from './pages/RoomDetails'
 import MyBookings from './pages/MyBookings'
+import Login from './pages/Login'
 
 import Footer from './components/Footer'
 import HotelReg from './components/HotelReg'
@@ -61,6 +62,7 @@ const App = () => {
             <div className = 'min-h-[70vh]'>
                 <Routes>
                     <Route path = '/' element = { <Home /> } />
+                    <Route path = '/login' element = { <Login /> } />
                     <Route path = '/rooms' element = { <AllRooms /> } />
                     <Route path = '/about' element = { <AboutUs /> } />
                     <Route path = '/offers' element = { <Offers /> } />

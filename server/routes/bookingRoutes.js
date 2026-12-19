@@ -9,18 +9,18 @@ import {
     ownerUpdateBooking,
     stripePayment,
 } from '../controllers/bookingController.js';
-import { protect, optionalProtect } from '../middleware/authMiddleware.js';
+import { protect, requireRole } from '../middleware/authMiddleware.js';
 
 const bookingRouter = express.Router();
 
 bookingRouter.get('/booked-dates/:roomId', getRoomBookedDates);
 bookingRouter.post('/check-availability', checkAvailabilityAPI);
-bookingRouter.post('/book', optionalProtect, createBooking);
-bookingRouter.get('/user', optionalProtect, getUserBookings);
-bookingRouter.get('/hotel', protect, getHotelBookings);
-bookingRouter.patch('/:bookingId/owner-action', protect, ownerUpdateBooking);
+bookingRouter.post('/book', protect, createBooking);
+bookingRouter.get('/user', protect, getUserBookings);
+bookingRouter.get('/hotel', protect, requireRole('hotelOwner', 'admin'), getHotelBookings);
+bookingRouter.patch('/:bookingId/owner-action', protect, requireRole('hotelOwner', 'admin'), ownerUpdateBooking);
 
-bookingRouter.post('/stripe-payment', optionalProtect, stripePayment);
-bookingRouter.delete('/:bookingId', optionalProtect, cancelBooking);
+bookingRouter.post('/stripe-payment', protect, stripePayment);
+bookingRouter.delete('/:bookingId', protect, cancelBooking);
 
 export default bookingRouter;

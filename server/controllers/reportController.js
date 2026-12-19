@@ -109,10 +109,7 @@ const getReportData = async (req) => {
     } = req.query
 
     const ownerId = req.authUserId || req.user?._id
-    let hotel = await Hotel.findOne({ owner: ownerId })
-    if (!hotel && req.user?.role === 'hotelOwner') {
-        hotel = await Hotel.findOne()
-    }
+    const hotel = await Hotel.findOne({ owner: ownerId })
     if (!hotel) throw new Error('Hotel not found')
 
     const selectedDateField = dateFields[dateField] || 'createdAt'

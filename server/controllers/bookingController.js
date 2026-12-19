@@ -168,11 +168,7 @@ const createBookingEmailHtml = ({ booking, guestName, hotelName, roomName, price
 
 const findOwnerHotel = async (req) => {
     const ownerId = req.authUserId || req.user?._id;
-    let hotel = await Hotel.findOne({ owner: ownerId });
-    if (!hotel && req.user?.role === 'hotelOwner') {
-        hotel = await Hotel.findOne();
-    }
-    return hotel;
+    return Hotel.findOne({ owner: ownerId });
 };
 
 // Public: Get active booked date ranges for a room so guests can see occupied dates
@@ -220,14 +216,7 @@ export const checkAvailabilityAPI = async (req, res) => {
     }
 };
 
-const getAllowedUserIds = (req) => {
-    const ids = [req.user?._id].filter(Boolean);
-    const headerGuestId = String(req.headers['x-guest-id'] || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-    if (headerGuestId && !ids.includes(headerGuestId)) {
-        ids.push(headerGuestId.startsWith('guest') ? headerGuestId : `guest_${headerGuestId}`);
-    }
-    return ids;
-};
+const getAllowedUserIds = (req) => [req.user?._id].filter(Boolean);
 
 export const createBooking = async (req, res) => {
     try {
@@ -333,7 +322,6 @@ export const createBooking = async (req, res) => {
             success: true,
             message: 'Booking created successfully',
             bookingId: booking._id,
-            guestId: req.isGuest ? req.guestId : undefined,
             booking: populatedBooking,
         });
     } catch (error) {

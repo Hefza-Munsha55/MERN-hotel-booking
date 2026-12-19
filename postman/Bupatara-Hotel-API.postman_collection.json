@@ -1,0 +1,154 @@
+{
+  "info": {
+    "_postman_id": "fa2f5641-2bb2-4fa2-9d86-3a2476c6fd9b",
+    "name": "Bupatara Hotel API",
+    "description": "Functional checks for authentication, public room access, protected routes, role denial, and a booking lifecycle. Set baseUrl and seed at least one room before running the full collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "testEmail", "value": "" },
+    { "key": "testPassword", "value": "" },
+    { "key": "roomId", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "checkInDate", "value": "" },
+    { "key": "checkOutDate", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register test user",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": { "type": "text/javascript", "exec": [
+            "pm.collectionVariables.set('testEmail', `api.${Date.now()}@example.test`);",
+            "pm.collectionVariables.set('testPassword', 'DemoPass!987');"
+          ] }
+        },
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": [
+            "pm.test('Registration succeeds', () => pm.response.to.have.status(201));",
+            "const body = pm.response.json();",
+            "pm.test('Response contains a JWT and user account', () => { pm.expect(body.success).to.eql(true); pm.expect(body.token).to.be.a('string'); pm.expect(body.user.email).to.eql(pm.collectionVariables.get('testEmail')); });",
+            "pm.collectionVariables.set('token', body.token);"
+          ] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"API Test Guest\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "2. Public room list",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Room list is public', () => pm.response.to.have.status(200));",
+        "const body = pm.response.json();",
+        "pm.test('Room response has the standard API shape', () => { pm.expect(body.success).to.eql(true); pm.expect(body.rooms).to.be.an('array'); });",
+        "if (body.rooms?.length) pm.collectionVariables.set('roomId', body.rooms[0]._id);"
+      ] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/rooms" }
+    },
+    {
+      "name": "3. Check room availability",
+      "event": [
+        { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
+          "if (!pm.collectionVariables.get('roomId')) pm.execution.skipRequest();",
+          "const start = new Date(); start.setDate(start.getDate() + 45 + Math.floor(Date.now() / 86400000) % 300);",
+          "const end = new Date(start); end.setDate(end.getDate() + 2);",
+          "pm.collectionVariables.set('checkInDate', start.toISOString().slice(0, 10));",
+          "pm.collectionVariables.set('checkOutDate', end.toISOString().slice(0, 10));"
+        ] } },
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "pm.test('Availability endpoint responds successfully', () => pm.response.to.have.status(200));",
+          "pm.test('Availability response includes a boolean', () => pm.expect(pm.response.json().isAvailable).to.be.a('boolean'));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"room\": \"{{roomId}}\",\n  \"checkInDate\": \"{{checkInDate}}\",\n  \"checkOutDate\": \"{{checkOutDate}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/bookings/check-availability"
+      }
+    },
+    {
+      "name": "4. Booking is blocked without a token",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Unauthenticated booking is rejected', () => pm.response.to.have.status(401));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/bookings/book"
+      }
+    },
+    {
+      "name": "5. User cannot access operator rooms",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Role check rejects a regular user', () => pm.response.to.have.status(403));"
+      ] } }],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/rooms/owner"
+      }
+    },
+    {
+      "name": "6. User can read own booking list",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Authenticated booking history succeeds', () => pm.response.to.have.status(200));",
+        "pm.test('Booking history response is an array', () => pm.expect(pm.response.json().bookings).to.be.an('array'));"
+      ] } }],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/bookings/user"
+      }
+    },
+    {
+      "name": "7. Create booking for a seeded room",
+      "event": [
+        { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
+          "const start = new Date();",
+          "start.setDate(start.getDate() + 45 + Math.floor(Date.now() / 86400000) % 300);",
+          "if (!pm.collectionVariables.get('roomId')) pm.execution.skipRequest();",
+          "const end = new Date(start); end.setDate(end.getDate() + 2);",
+          "pm.collectionVariables.set('checkInDate', start.toISOString().slice(0, 10));",
+          "pm.collectionVariables.set('checkOutDate', end.toISOString().slice(0, 10));"
+        ] } },
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "pm.test('Authenticated booking is created', () => pm.response.to.have.status(200));",
+          "const body = pm.response.json();",
+          "pm.test('Booking has a server-calculated total', () => { pm.expect(body.success).to.eql(true); pm.expect(body.bookingId).to.be.a('string'); pm.expect(body.booking.totalPrice).to.be.above(0); });",
+          "pm.collectionVariables.set('bookingId', body.bookingId);"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"room\": \"{{roomId}}\",\n  \"checkInDate\": \"{{checkInDate}}\",\n  \"checkOutDate\": \"{{checkOutDate}}\",\n  \"adults\": 1,\n  \"children\": 0,\n  \"guests\": 1,\n  \"paymentMethod\": \"Pay At Hotel\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/bookings/book"
+      }
+    },
+    {
+      "name": "8. Cancel own booking",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Owner can cancel own booking', () => pm.response.to.have.status(200));",
+        "pm.test('Booking is marked cancelled', () => pm.expect(pm.response.json().booking.status).to.eql('cancelled'));"
+      ] } }],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+      }
+    }
+  ]
+}

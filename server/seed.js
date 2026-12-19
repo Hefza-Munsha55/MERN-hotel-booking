@@ -5,12 +5,19 @@ import Hotel from './models/Hotel.js';
 import Room from './models/Room.js';
 import User from './models/User.js';
 
-dotenv.config();
+dotenv.config({ path: ['.env.local', '.env'] });
 
 const seed = async () => {
   try {
     await connectDB();
     console.log('DB Connected for seeding');
+
+    const existingRoomCount = await Room.countDocuments();
+    if (existingRoomCount > 0) {
+      console.log(`Seed skipped: ${existingRoomCount} rooms already exist.`);
+      await mongoose.disconnect();
+      return;
+    }
 
     const ownerId = 'test-owner-123';
 
@@ -26,9 +33,6 @@ const seed = async () => {
       },
       { upsert: true, new: true }
     );
-
-    await Hotel.deleteMany({});
-    await Room.deleteMany({});
 
     const hotel = await Hotel.create({
       name: 'Bupatara Chiangmai',

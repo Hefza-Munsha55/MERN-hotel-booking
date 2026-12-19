@@ -55,7 +55,7 @@ const RoomDetails = () => {
     const { id } = useParams()
     const [ searchParams ] = useSearchParams()
 
-    const { rooms, getToken, user, guestId, axios, navigate, currency, language, favoriteRoomIds, toggleFavorite } = useAppContext()
+    const { rooms, getToken, user, axios, navigate, currency, language, favoriteRoomIds, toggleFavorite } = useAppContext()
 
     const contextRoom = useMemo(() => rooms.find((item) => item._id === id) || null, [ rooms, id ])
     const [ fetchedRoom, setFetchedRoom ] = useState(null)
@@ -173,6 +173,11 @@ const RoomDetails = () => {
     // Check if the Room is Available
     const checkAvailability = async () => {
         try {
+            if (!user) {
+                toast.error('Please sign in to book a room')
+                navigate('/login')
+                return
+            }
             if (!checkInDate || !checkOutDate || checkInDate >= checkOutDate) {
                 toast.error('Please select valid Check-In and Check-Out dates')
                 return
@@ -223,18 +228,15 @@ const RoomDetails = () => {
         return undefined
     }
 
-    // Book the Room (works with or without login)
+    // Booking requires a signed-in account.
     const bookRoom = async () => {
         try {
-            setBookingSubmitting(true)
-            const headers = { 'x-guest-id': guestId }
-
-            if (user) {
-                const token = await getToken()
-                if (token) {
-                    headers.Authorization = `Bearer ${ token }`
-                }
+            if (!user) {
+                navigate('/login')
+                return
             }
+            setBookingSubmitting(true)
+            const headers = { Authorization: `Bearer ${await getToken()}` }
 
             const { data } = await axios.post(
                 '/api/bookings/book',
@@ -247,9 +249,8 @@ const RoomDetails = () => {
                     guests: Number(adults) + Number(children),
                     paymentMethod,
                     specialRequests,
-                    guestId,
-                    guestName: guestName.trim() || user?.fullName || undefined,
-                    guestEmail: guestEmail.trim() || undefined,
+                    guestName: guestName.trim() || user?.username || undefined,
+                    guestEmail: guestEmail.trim() || user?.email || undefined,
                     guestPhone: guestPhone.trim() || undefined,
                 },
                 { headers }
@@ -265,7 +266,7 @@ const RoomDetails = () => {
                     try {
                         const payRes = await axios.post(
                             '/api/bookings/stripe-payment',
-                            { bookingId: data.bookingId, guestId },
+                            { bookingId: data.bookingId },
                             { headers }
                         )
                         if (payRes.data.success && payRes.data.url) {

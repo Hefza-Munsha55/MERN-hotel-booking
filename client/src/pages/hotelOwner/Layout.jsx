@@ -1,20 +1,18 @@
 import React, { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
-import { useUser } from '@clerk/clerk-react'
 import Navbar from '../../components/hotelOwner/Navbar'
 import Sidebar from '../../components/hotelOwner/Sidebar'
 import { useAppContext } from '../../context/AppContext'
 import './ownerTheme.css'
 
 const Layout = () => {
-    const { isOwner, isOwnerChecked, navigate } = useAppContext()
-    const { isLoaded, user } = useUser()
+    const { isOwner, isOwnerChecked, navigate, user, isLoaded } = useAppContext()
 
     useEffect(() => {
         if ( !isLoaded ) return
 
         if ( !user ) {
-            navigate('/', { replace: true })
+            navigate('/login', { replace: true })
             return
         }
 

@@ -23,7 +23,7 @@ export const registerHotel = async (req, res) => {
             owner,
         });
 
-        await User.findByIdAndUpdate(owner, { role: 'hotelOwner' });
+        if (req.user.role !== 'admin') await User.findByIdAndUpdate(owner, { role: 'hotelOwner' });
 
         return res.json({ success: true, message: 'Hotel registered successfully', hotel });
     } catch (error) {
@@ -34,10 +34,7 @@ export const registerHotel = async (req, res) => {
 export const getOwnerHotel = async (req, res) => {
     try {
         const ownerId = req.authUserId || req.user?._id;
-        let hotel = await Hotel.findOne({ owner: ownerId });
-        if (!hotel && req.user?.role === 'hotelOwner') {
-            hotel = await Hotel.findOne();
-        }
+        const hotel = await Hotel.findOne({ owner: ownerId });
         return res.json({ success: true, hotel: hotel || null });
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
