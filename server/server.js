@@ -12,31 +12,38 @@ import bookingRouter from './routes/bookingRoutes.js';
 import reportRouter from './routes/reportRoutes.js';
 import { stripeWebhooks } from './controllers/stripeWebhooks.js';
 
-dotenv.config({ path: ['.env.local', '.env'] });
+const isVercel = Boolean(process.env.VERCEL);
 
-connectDB().catch((err) => console.error('Initial DB connection failed:', err.message));
+// Vercel supplies environment variables through its project settings. Load dotenv
+// files only for local development.
+if (!isVercel) {
+    dotenv.config({ path: ['.env.local', '.env'] });
+}
+
+if (!isVercel) {
+    connectDB().catch((err) => console.error('Initial DB connection failed:', err.message));
+}
 connectCloudinary();
 
 const app = express();
 
-// API to listen to Stripe Webhooks (must be before express.json)
-app.post('/api/stripe', express.raw({ type: 'application/json' }), stripeWebhooks);
-
 // Middleware
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-    .split(',')
+const allowedOrigins = [process.env.CLIENT_URL, process.env.FRONTEND_URL]
+    .filter(Boolean)
+    .flatMap((value) => value.split(','))
     .map((origin) => origin.trim())
+    .map((origin) => origin.replace(/\/+$/, ''))
     .filter(Boolean);
+if (!allowedOrigins.length && !isVercel) allowedOrigins.push('http://localhost:5173');
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+        if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) return callback(null, true);
         const error = new Error('Origin is not allowed by CORS');
         error.status = 403;
         return callback(error);
     },
     credentials: true,
 }));
-app.use(express.json());
 
 // Ensure MongoDB is connected on serverless cold starts
 app.use(async (req, res, next) => {
@@ -48,6 +55,10 @@ app.use(async (req, res, next) => {
         return res.status(503).json({ success: false, message: 'Database connection unavailable' });
     }
 });
+
+// Stripe needs the untouched request body, so keep this route before express.json.
+app.post('/api/stripe', express.raw({ type: 'application/json' }), stripeWebhooks);
+app.use(express.json());
 
 // Serve locally uploaded images when running outside Vercel
 if (!process.env.VERCEL) {
@@ -76,9 +87,9 @@ app.use((error, req, res, next) => {
     });
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 
-if (!process.env.VERCEL) {
+if (!isVercel) {
     app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
 }
 

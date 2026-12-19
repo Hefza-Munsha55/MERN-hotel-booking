@@ -131,7 +131,7 @@ node --check middleware/authMiddleware.js
 
 ## Deployment
 
-The client includes Vercel SPA rewrites; the server includes a Vercel function configuration and a Render Blueprint. Configure the server environment variables in the hosting dashboard and set `CLIENT_URL` to the deployed frontend origin. Configure `VITE_BACKEND_URL` on the frontend to the deployed API origin, then deploy both services and connect the API to MongoDB Atlas.
+The client includes Vercel SPA rewrites; the server includes a Vercel function configuration and a Render Blueprint. To deploy the API on Vercel, create a Vercel project with the repository's `server` directory as its Root Directory. Add `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL` in the Vercel project's Environment Variables. Set `CLIENT_URL` to the exact deployed frontend origin (or a comma-separated list of allowed origins). Add any integrations you use, such as Stripe, Cloudinary, or SMTP, as Vercel environment variables too. Vercel does not need a `.env` file or a `PORT` setting; `server.js` exports the Express app and only listens locally. Configure `VITE_BACKEND_URL` on the frontend to the deployed API origin, then deploy both projects and connect the API to MongoDB Atlas.
 
 Live frontend URL: add after deployment.
 

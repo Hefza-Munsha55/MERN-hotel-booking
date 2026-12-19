@@ -19,8 +19,15 @@ const connectDB = async () => {
     }
 
     if (!cachedPromise) {
+        const mongoUri = process.env.MONGODB_URI;
+        if (!mongoUri) {
+            throw new Error('MONGODB_URI must be set in the server environment');
+        }
         mongoose.connection.on('connected', () => console.log('Database Connected'));
-        cachedPromise = mongoose.connect(buildMongoUri(process.env.MONGODB_URI))
+        cachedPromise = mongoose.connect(buildMongoUri(mongoUri), {
+            maxPoolSize: 10,
+            minPoolSize: 0,
+        })
             .catch((error) => {
                 cachedPromise = null;
                 console.error('Database connection error:', error.message);
